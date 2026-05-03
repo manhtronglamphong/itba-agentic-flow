@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RawRequest",
+  "description": "Shape of an incoming request delivered to the Brain Orchestrator.",
+  "type": "object",
+  "required": ["incoming_request", "request_type", "urgency"],
+  "additionalProperties": true,
+  "properties": {
+    "incoming_request": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Free-text narrative from the requester describing the need."
+    },
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "new_initiative",
+        "scope_change",
+        "bug_fix",
+        "technical_debt",
+        "performance_optimization"
+      ],
+      "description": "Classification drives which steps the orchestrator runs."
+    },
+    "urgency": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"]
+    },
+    "requester": {
+      "type": "object",
+      "properties": {
+        "name":   { "type": "string" },
+        "email":  { "type": "string", "format": "email" },
+        "role":   { "type": "string" }
+      }
+    },
+    "context_payload": {
+      "type": "object",
+      "description": "Optional prior-phase baseline for scope_change requests.",
+      "properties": {
+        "phase_1_baseline_id": { "type": "string" },
+        "phase_2_baseline_id": { "type": "string" }
+      }
+    },
+    "known_constraints": {
+      "type": "object",
+      "properties": {
+        "budget_cap_usd":   { "type": "number" },
+        "deadline":         { "type": "string", "format": "date" },
+        "compliance_tags":  { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "attached_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "kind"],
+        "properties": {
+          "path": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["confluence_export", "jira_dump", "spreadsheet", "pdf", "email_thread", "other"]
+          }
+        }
+      }
+    }
+  }
+}

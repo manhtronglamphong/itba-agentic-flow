@@ -1,0 +1,166 @@
+graph TD
+    START["🎯 Incoming Request<br/>(new initiative | change | bug fix)"]
+
+    BRAIN["🧠 BRAIN ORCHESTRATOR<br/>Sequential Thinking<br/>Route & Classify"]
+
+    START --> BRAIN
+
+    BRAIN --> PHASE_ROUTE{"Request<br/>Type?"}
+
+    %% NEW INITIATIVE PATH
+    PHASE_ROUTE -->|New Initiative| PHASE1["📍 PHASE 1: INITIATION & ELICITATION"]
+
+    PHASE1 --> S1["🔍 STEP 1: Context & Need"]
+    S1 --> NODE_BACCM["NODE: BACCM Analyzer<br/>(Business, Architecture, Context, Capability, Metrics)"]
+    NODE_BACCM --> NODE_RCA["NODE: Root Cause Analyzer<br/>(5 Whys + Fishbone)"]
+    NODE_RCA --> GATE1{"Phase 1<br/>Gate 1<br/>Pass?"}
+
+    GATE1 -->|FAIL| ESCALATE1["⚠️ ESCALATE<br/>for clarification"]
+    ESCALATE1 --> RETRY1["Restart Step 1"]
+    RETRY1 --> S1
+
+    GATE1 -->|PASS| S2["👥 STEP 2: Stakeholders & RACI"]
+    S2 --> NODE_STAKEHOLDER["NODE: Stakeholder Identifier<br/>(Sponsor, SME, End-User)"]
+    NODE_STAKEHOLDER --> NODE_RACI["NODE: RACI & Power/Interest Grid<br/>(Decision authority & engagement strategy)"]
+    NODE_RACI --> GATE2{"Phase 1<br/>Gate 2<br/>Pass?"}
+
+    GATE2 -->|FAIL| ESCALATE2["⚠️ ESCALATE"]
+    ESCALATE2 --> RETRY2["Restart Step 2"]
+    RETRY2 --> S2
+
+    GATE2 -->|PASS| S3["🎙️ STEP 3: Elicitation & Sign-Off"]
+    S3 --> NODE_PLAN["NODE: Elicitation Planner<br/>(Interview, Workshop, Observation)"]
+    NODE_PLAN --> NODE_LISTENER["NODE: Active Listener<br/>(Conduct sessions, probe contradictions)"]
+    NODE_LISTENER --> NODE_MOM["NODE: MOM Confirmer<br/>(Synthesize, sponsor sign-off)"]
+    NODE_MOM --> GATE3{"Phase 1<br/>Gate 3<br/>LOCKED?"}
+
+    GATE3 -->|FAIL| ESCALATE3["⚠️ ESCALATE<br/>for sponsor decision"]
+    ESCALATE3 --> RETRY3["Revise & resubmit"]
+    RETRY3 --> S3
+
+    GATE3 -->|PASS| PHASE1_LOCK["🔒 PHASE 1 IMMUTABLE BASELINE LOCKED<br/>(Confirmed Need + Stakeholders)"]
+
+    PHASE1_LOCK --> PHASE_ROUTER_ADV1["📊 PHASE ROUTER<br/>Advance to Phase 2<br/>Thread immutable context forward"]
+
+    %% PHASE 2 PATH
+    PHASE_ROUTER_ADV1 --> PHASE2["📍 PHASE 2: ANALYSIS & MODELING"]
+
+    PHASE2 --> S4["🔄 STEP 4: Gap Analysis"]
+    S4 --> NODE_ASIS["NODE: As-Is Mapper<br/>(Current state, pain points)"]
+    NODE_ASIS --> NODE_TOBE["NODE: To-Be Designer<br/>(Desired state, process redesign)"]
+    NODE_TOBE --> NODE_GAP["NODE: Gap Assessor<br/>(5-dimension analysis: Process, Tech, Skills, Org, Data)"]
+    NODE_GAP --> GATE4{"Phase 2<br/>Gate 4<br/>Pass?"}
+
+    GATE4 -->|FAIL| ESCALATE4["⚠️ ESCALATE"]
+    ESCALATE4 --> RETRY4["Refine models"]
+    RETRY4 --> S4
+
+    GATE4 -->|PASS| S5["📐 STEP 5: Requirement Modeling"]
+    S5 --> NODE_BPMN["NODE: BPMN Architect<br/>(Business Process diagrams)"]
+    NODE_BPMN --> NODE_SEQ["NODE: Sequence Interaction Diagrammer<br/>(API flows, Use Cases)"]
+    NODE_SEQ --> NODE_ERD["NODE: ERD & State Modeler<br/>(Data structure, entity lifecycle)"]
+    NODE_ERD --> GATE5{"Phase 2<br/>Gate 5<br/>Pass?"}
+
+    GATE5 -->|FAIL| ESCALATE5["⚠️ ESCALATE"]
+    ESCALATE5 --> RETRY5["Refine diagrams"]
+    RETRY5 --> S5
+
+    GATE5 -->|PASS| S6["📄 STEP 6: Documentation"]
+    S6 --> NODE_BRD["NODE: BRD Writer<br/>(Business language, ROI-focused)"]
+    NODE_BRD --> NODE_SRS["NODE: SRS Builder<br/>(Technical requirements, dev team)"]
+    NODE_SRS --> NODE_BDD["NODE: BDD Writer<br/>(Given-When-Then scenarios, QA)"]
+    NODE_BDD --> GATE6{"Phase 2<br/>Gate 6<br/>Pass?"}
+
+    GATE6 -->|FAIL| ESCALATE6["⚠️ ESCALATE"]
+    ESCALATE6 --> RETRY6["Refine requirements"]
+    RETRY6 --> S6
+
+    GATE6 -->|PASS| S7["✅ STEP 7: Verification & Validation"]
+    S7 --> NODE_INVEST["NODE: INVEST Verifier<br/>(Story quality: Independent, Negotiable, Valuable, Estimable, Small, Testable)"]
+    NODE_INVEST --> NODE_VALUE["NODE: Value Validator<br/>(Phase 1 ↔ Phase 2 alignment check)"]
+    NODE_VALUE --> GATE7{"Phase 2<br/>Gate 7<br/>LOCKED?"}
+
+    GATE7 -->|FAIL| ESCALATE7["⚠️ ESCALATE<br/>to sponsor"]
+    ESCALATE7 --> RETRY7["Resolve contradictions"]
+    RETRY7 --> S7
+
+    GATE7 -->|PASS| PHASE2_LOCK["🔒 PHASE 2 IMMUTABLE BASELINE LOCKED<br/>(All models finalized & verified)"]
+
+    PHASE2_LOCK --> PHASE_ROUTER_ADV2["📊 PHASE ROUTER<br/>Advance to Phase 3<br/>Thread Phase 1 + Phase 2 context"]
+
+    %% PHASE 3 PATH
+    PHASE_ROUTER_ADV2 --> PHASE3["📍 PHASE 3: SOLUTION & HANDOFF"]
+
+    PHASE3 --> S8["💡 STEP 8: Solution Assessment"]
+    S8 --> NODE_PROPOSE["NODE: Solution Proposer<br/>(Build vs Buy vs Hybrid)"]
+    NODE_PROPOSE --> NODE_IMPACT["NODE: Impact & Risk Analyzer<br/>(Detailed risk profile, mitigation)"]
+    NODE_IMPACT --> GATE8{"Phase 3<br/>Gate 8<br/>Sponsor<br/>approved?"}
+
+    GATE8 -->|FAIL| ESCALATE8["⚠️ ESCALATE<br/>back to Phase 2"]
+    ESCALATE8 --> RETRY8["Reassess solution"]
+    RETRY8 --> S8
+
+    GATE8 -->|PASS| S9["🚀 STEP 9: Execution Support"]
+    S9 --> NODE_HANDOFF["NODE: Handoff Presenter<br/>(Sprint Planning materials)"]
+    NODE_HANDOFF --> NODE_CR["NODE: Change Request Manager<br/>(Ongoing scope control)"]
+    NODE_CR --> DEV_PHASE["🛠️ DEVELOPMENT PHASE<br/>(Dev team executes)"]
+
+    DEV_PHASE --> DURING_CR["During Development:<br/>If change request arrives<br/>→ NODE_CR evaluates impact<br/>→ Against Phase 1 baseline"]
+
+    DURING_CR --> CR_DECISION{"CR Impact<br/>Assessment?"}
+    CR_DECISION -->|Within scope| APPROVE_CR["✅ APPROVE CR<br/>+Schedule revision"]
+    CR_DECISION -->|Scope creep| CONDITIONAL["⚠️ CONDITIONAL APPROVE<br/>Sponsor decides:<br/>Extend timeline OR<br/>Remove lower-priority feature"]
+    CR_DECISION -->|Essential| DEFER["📅 DEFER to Phase 2<br/>or future release"]
+
+    APPROVE_CR --> DEV_CONTINUE["Continue development"]
+    CONDITIONAL --> DEV_CONTINUE
+    DEFER --> DEV_CONTINUE
+
+    DEV_CONTINUE --> GOALI["🎯 GO-LIVE"]
+
+    GOALI --> S10["📊 STEP 10: Performance Evaluation"]
+    S10 --> NODE_KPI["NODE: KPI Metrics Tracker<br/>(Track vs Phase 1 success metrics)"]
+    NODE_KPI --> GATE10{"KPIs<br/>≥75% pass?"}
+
+    GATE10 -->|FAIL| EXTENDED["⚠️ EXTENDED SUPPORT<br/>Remediate in Phase 2"]
+    EXTENDED --> PHASE2_II["Phase 2 Continuation<br/>(Refinements)"]
+    PHASE2_II --> RETRY_GOALI["Re-assess metrics"]
+    RETRY_GOALI --> S10
+
+    GATE10 -->|PASS| PROJECT_CLOSE["✅ PROJECT CLOSED<br/>Business value delivered"]
+
+    %% ALTERNATIVE PATHS (NOT NEW INITIATIVE)
+    PHASE_ROUTE -->|Scope Change| QUICK_PATH["⚡ QUICK PATH:<br/>Phase 1 Step 1 (re-validate need)<br/>→ Phase 2 (re-model gap)<br/>→ Phase 3 (impact assessment)"]
+    QUICK_PATH --> PHASE3
+
+    PHASE_ROUTE -->|Bug Fix| BUG_PATH["🐛 BUG FIX PATH:<br/>Step 4 (map current state)<br/>→ Step 5 (minimal modeling)<br/>→ Step 8 (solution assessment)"]
+    BUG_PATH --> S8
+
+    PHASE_ROUTE -->|Tech Debt| DEBT_PATH["♻️ TECH DEBT PATH:<br/>Step 4 (gap analysis)<br/>→ Step 5 (modeling)<br/>→ Step 8 (cost-benefit assessment)"]
+    DEBT_PATH --> S8
+
+    PHASE_ROUTE -->|Performance| PERF_PATH["⚡ PERFORMANCE PATH:<br/>Step 1 (RCA)<br/>→ Step 4 (bottleneck map)<br/>→ Step 8 (optimization solution)"]
+    PERF_PATH --> S8
+
+    PROJECT_CLOSE --> END["🎉 END"]
+
+    style START fill:#e1f5ff
+    style BRAIN fill:#fff3e0
+    style PHASE1 fill:#f3e5f5
+    style PHASE2 fill:#e8f5e9
+    style PHASE3 fill:#fff9c4
+    style PHASE1_LOCK fill:#c8e6c9
+    style PHASE2_LOCK fill:#c8e6c9
+    style GOALI fill:#ffccbc
+    style PROJECT_CLOSE fill:#a5d6a7
+    style END fill:#a5d6a7
+    style DURING_CR fill:#ffe082
+    style GATE1 fill:#ffccbc
+    style GATE2 fill:#ffccbc
+    style GATE3 fill:#ffccbc
+    style GATE4 fill:#ffccbc
+    style GATE5 fill:#ffccbc
+    style GATE6 fill:#ffccbc
+    style GATE7 fill:#ffccbc
+    style GATE8 fill:#ffccbc
+    style GATE10 fill:#ffccbc

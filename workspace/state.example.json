@@ -1,0 +1,35 @@
+{
+  "_comment": "Reference shape of workspace/state.json. The orchestrator creates the real state.json at runtime via StateManager.initialize().",
+  "initialized_at": "2026-04-23T10:00:00Z",
+  "request": {
+    "incoming_request": "Automate order fulfillment; cut 48-hour cycle to <2 hours",
+    "request_type": "new_initiative",
+    "urgency": "high",
+    "requester": {
+      "name":  "Jane Doe",
+      "email": "jane@acme.com",
+      "role":  "VP Operations"
+    }
+  },
+  "request_type": "new_initiative",
+  "execution_path": [
+    "step_1","step_2","step_3","step_4","step_5","step_6","step_7","step_8","step_9","step_10"
+  ],
+  "current_step": "step_2",
+  "completed_steps": ["step_1"],
+  "step_history": [
+    {
+      "step_id": 1,
+      "node_id": "NODE_BACCM_ANALYZER",
+      "output_path": "workspace/context_memory/NODE_BACCM_ANALYZER.json",
+      "gate_status": "PASS",
+      "completed_at": "2026-04-23T10:12:00Z"
+    }
+  ],
+  "immutable_baselines": {
+    "phase_1": null,
+    "phase_2": null
+  },
+  "gate_approvals": {},
+  "interruptions": []
+}

@@ -1,0 +1,307 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FlowDefinition",
+  "description": "Machine-readable definition of the 10-step ITBA flow. The orchestrator reads this to route requests, load nodes, and enforce gates.",
+  "version": "2.1.0",
+  "updated_at": "2026-04-24",
+
+  "execution_paths": {
+    "new_initiative": [
+      "step_0",
+      "step_1", "step_2", "step_3",
+      "step_4", "step_5", "step_6", "step_7",
+      "step_8", "step_9", "step_10"
+    ],
+    "scope_change": [
+      "step_0", "step_1", "step_4", "step_5", "step_6", "step_7", "step_8"
+    ],
+    "bug_fix": [
+      "step_0", "step_4", "step_5", "step_8"
+    ],
+    "technical_debt": [
+      "step_0", "step_4", "step_5", "step_6", "step_8"
+    ],
+    "performance_optimization": [
+      "step_0", "step_1", "step_4", "step_5", "step_8"
+    ]
+  },
+
+  "steps": {
+    "step_0": {
+      "step_number": 0,
+      "step_name": "BA Approach Planning",
+      "phase": 0,
+      "phase_dir": "phase_0_planning",
+      "node_id": "NODE_BA_APPROACH_PLANNER",
+      "companion_nodes": [],
+      "context_inputs": [],
+      "context_outputs": ["NODE_BA_APPROACH_PLANNER"],
+      "next_step": "step_1",
+      "gate": {
+        "gate_id": "gate_0",
+        "name": "Phase 0 Gate 0 — BA Approach Approved",
+        "requires_human_approval": false,
+        "criteria": [
+          "approach_type",
+          "execution_path",
+          "gate_decision_owners"
+        ]
+      }
+    },
+    "step_1": {
+      "step_number": 1,
+      "step_name": "Context & Need",
+      "phase": 1,
+      "phase_dir": "phase_1_initiation",
+      "node_id": "NODE_BACCM_ANALYZER",
+      "companion_nodes": ["NODE_ROOT_CAUSE_ANALYZER"],
+      "context_inputs": ["NODE_BA_APPROACH_PLANNER"],
+      "context_outputs": ["NODE_BACCM_ANALYZER", "NODE_ROOT_CAUSE_ANALYZER"],
+      "next_step": "step_2",
+      "gate": {
+        "gate_id": "gate_1",
+        "name": "Phase 1 Gate 1 — Need Articulated",
+        "requires_human_approval": false,
+        "criteria": [
+          "baccm_analysis",
+          "next_action"
+        ]
+      }
+    },
+    "step_2": {
+      "step_number": 2,
+      "step_name": "Stakeholders & RACI",
+      "phase": 1,
+      "phase_dir": "phase_1_initiation",
+      "node_id": "NODE_STAKEHOLDER_IDENTIFIER",
+      "companion_nodes": ["NODE_RACI_POWER_GRID_MAPPER"],
+      "context_inputs": ["NODE_BACCM_ANALYZER", "NODE_ROOT_CAUSE_ANALYZER"],
+      "context_outputs": ["NODE_STAKEHOLDER_IDENTIFIER", "NODE_RACI_POWER_GRID_MAPPER"],
+      "next_step": "step_3",
+      "gate": {
+        "gate_id": "gate_2",
+        "name": "Phase 1 Gate 2 — Stakeholders Mapped",
+        "requires_human_approval": false,
+        "criteria": ["stakeholder_analysis"]
+      }
+    },
+    "step_3": {
+      "step_number": 3,
+      "step_name": "Elicitation & MOM Sign-Off",
+      "phase": 1,
+      "phase_dir": "phase_1_initiation",
+      "node_id": "NODE_MOM_CONFIRMER",
+      "companion_nodes": ["NODE_ELICITATION_PLANNER", "NODE_ACTIVE_LISTENER"],
+      "context_inputs": [
+        "NODE_BACCM_ANALYZER",
+        "NODE_STAKEHOLDER_IDENTIFIER",
+        "NODE_RACI_POWER_GRID_MAPPER"
+      ],
+      "context_outputs": ["NODE_ELICITATION_PLANNER", "NODE_ACTIVE_LISTENER", "NODE_MOM_CONFIRMER"],
+      "next_step": "step_4",
+      "locks_baseline": "phase_1",
+      "gate": {
+        "gate_id": "gate_3",
+        "name": "Phase 1 Gate 3 — MOM Signed (BASELINE LOCK)",
+        "requires_human_approval": true,
+        "approver_role": "Executive Sponsor",
+        "criteria": ["mom_final_validation"]
+      }
+    },
+    "step_4": {
+      "step_number": 4,
+      "step_name": "Gap Analysis",
+      "phase": 2,
+      "phase_dir": "phase_2_modeling",
+      "node_id": "NODE_GAP_ASSESSOR",
+      "companion_nodes": ["NODE_AS_IS_MAPPER", "NODE_TO_BE_DESIGNER"],
+      "context_inputs": ["NODE_MOM_CONFIRMER"],
+      "context_outputs": ["NODE_AS_IS_MAPPER", "NODE_TO_BE_DESIGNER", "NODE_GAP_ASSESSOR"],
+      "next_step": "step_5",
+      "gate": {
+        "gate_id": "gate_4",
+        "name": "Phase 2 Gate 4 — Gap Quantified",
+        "requires_human_approval": false,
+        "criteria": ["gap_analysis"]
+      }
+    },
+    "step_5": {
+      "step_number": 5,
+      "step_name": "Requirement Modeling",
+      "phase": 2,
+      "phase_dir": "phase_2_modeling",
+      "node_id": "NODE_ERD_STATE_MODELER",
+      "companion_nodes": ["NODE_BPMN_ARCHITECT", "NODE_SEQUENCE_INTERACTION"],
+      "context_inputs": [
+        "NODE_MOM_CONFIRMER",
+        "NODE_GAP_ASSESSOR",
+        "NODE_TO_BE_DESIGNER"
+      ],
+      "context_outputs": ["NODE_BPMN_ARCHITECT", "NODE_SEQUENCE_INTERACTION", "NODE_ERD_STATE_MODELER"],
+      "next_step": "step_6",
+      "gate": {
+        "gate_id": "gate_5",
+        "name": "Phase 2 Gate 5 — Diagrams Complete",
+        "requires_human_approval": false,
+        "criteria": ["data_state_modeling"]
+      }
+    },
+    "step_6": {
+      "step_number": 6,
+      "step_name": "Documentation",
+      "phase": 2,
+      "phase_dir": "phase_2_modeling",
+      "node_id": "NODE_BDD_ACCEPTANCE_CRITERIA",
+      "companion_nodes": ["NODE_BRD_WRITER", "NODE_SRS_BUILDER", "NODE_REQUIREMENTS_TRACER"],
+      "context_inputs": [
+        "NODE_MOM_CONFIRMER",
+        "NODE_BPMN_ARCHITECT",
+        "NODE_SEQUENCE_INTERACTION",
+        "NODE_ERD_STATE_MODELER",
+        "NODE_GAP_ASSESSOR",
+        "NODE_BACCM_ANALYZER",
+        "NODE_TO_BE_DESIGNER"
+      ],
+      "context_outputs": ["NODE_BRD_WRITER", "NODE_SRS_BUILDER", "NODE_BDD_ACCEPTANCE_CRITERIA", "NODE_REQUIREMENTS_TRACER"],
+      "next_step": "step_7",
+      "gate": {
+        "gate_id": "gate_6",
+        "name": "Phase 2 Gate 6 — Docs Peer-Reviewed + RTM Complete",
+        "requires_human_approval": false,
+        "criteria": ["scenarios_count", "rtm_coverage_pct"]
+      }
+    },
+    "step_7": {
+      "step_number": 7,
+      "step_name": "Verification & Validation",
+      "phase": 2,
+      "phase_dir": "phase_2_modeling",
+      "node_id": "NODE_VALUE_VALIDATOR",
+      "companion_nodes": ["NODE_INVEST_VERIFIER"],
+      "context_inputs": [
+        "NODE_MOM_CONFIRMER",
+        "NODE_SRS_BUILDER",
+        "NODE_BDD_ACCEPTANCE_CRITERIA",
+        "NODE_GAP_ASSESSOR"
+      ],
+      "context_outputs": ["NODE_INVEST_VERIFIER", "NODE_VALUE_VALIDATOR"],
+      "next_step": "step_8",
+      "locks_baseline": "phase_2",
+      "gate": {
+        "gate_id": "gate_7",
+        "name": "Phase 2 Gate 7 — Phase1↔Phase2 Aligned (BASELINE LOCK)",
+        "requires_human_approval": true,
+        "approver_role": "Executive Sponsor",
+        "criteria": ["value_validation"]
+      }
+    },
+    "step_8": {
+      "step_number": 8,
+      "step_name": "Solution Assessment",
+      "phase": 3,
+      "phase_dir": "phase_3_delivery",
+      "node_id": "NODE_IMPACT_RISK_ANALYZER",
+      "companion_nodes": ["NODE_SOLUTION_PROPOSER"],
+      "context_inputs": [
+        "NODE_MOM_CONFIRMER",
+        "NODE_VALUE_VALIDATOR",
+        "NODE_GAP_ASSESSOR"
+      ],
+      "context_outputs": ["NODE_SOLUTION_PROPOSER", "NODE_IMPACT_RISK_ANALYZER"],
+      "next_step": "step_9",
+      "gate": {
+        "gate_id": "gate_8",
+        "name": "Phase 3 Gate 8 — Sponsor Approves Solution + Risk",
+        "requires_human_approval": true,
+        "approver_role": "Executive Sponsor + CFO + CIO",
+        "criteria": ["impact_and_risk_analysis"]
+      }
+    },
+    "step_9": {
+      "step_number": 9,
+      "step_name": "Execution Support",
+      "phase": 3,
+      "phase_dir": "phase_3_delivery",
+      "node_id": "NODE_HANDOFF_PRESENTER",
+      "companion_nodes": ["NODE_CHANGE_REQUEST_MANAGER"],
+      "context_inputs": [
+        "NODE_VALUE_VALIDATOR",
+        "NODE_SOLUTION_PROPOSER",
+        "NODE_IMPACT_RISK_ANALYZER",
+        "NODE_SRS_BUILDER",
+        "NODE_BDD_ACCEPTANCE_CRITERIA"
+      ],
+      "context_outputs": ["NODE_HANDOFF_PRESENTER"],
+      "next_step": "step_10",
+      "gate": {
+        "gate_id": "gate_9",
+        "name": "Phase 3 Gate 9 — Handoff Received by Dev Team",
+        "requires_human_approval": false,
+        "criteria": ["handoff_package"]
+      }
+    },
+    "step_10": {
+      "step_number": 10,
+      "step_name": "Performance Evaluation",
+      "phase": 3,
+      "phase_dir": "phase_3_delivery",
+      "node_id": "NODE_KPI_METRICS_TRACKER",
+      "companion_nodes": ["NODE_SOLUTION_LIMITATION_ASSESSOR"],
+      "context_inputs": [
+        "NODE_MOM_CONFIRMER",
+        "NODE_HANDOFF_PRESENTER",
+        "NODE_BACCM_ANALYZER",
+        "NODE_VALUE_VALIDATOR",
+        "NODE_SOLUTION_PROPOSER",
+        "NODE_IMPACT_RISK_ANALYZER"
+      ],
+      "context_outputs": ["NODE_KPI_METRICS_TRACKER", "NODE_SOLUTION_LIMITATION_ASSESSOR"],
+      "next_step": null,
+      "gate": {
+        "gate_id": "gate_10",
+        "name": "Post-Go-Live — KPIs ≥ 75% pass + Solution Limitations Assessed",
+        "requires_human_approval": true,
+        "approver_role": "Executive Sponsor",
+        "criteria": ["kpi_performance_report", "overall_verdict"]
+      }
+    }
+  },
+
+  "middleware": {
+    "change_request_interceptor": {
+      "trigger_file": "workspace/pending_change_request.json",
+      "guide": "CHANGE_REQUEST_HANDLING_GUIDE.md",
+      "invokes_node": "NODE_CHANGE_REQUEST_MANAGER",
+      "phase_dir": "phase_3_delivery",
+      "escalation_matrix": {
+        "clarification":     { "decision_owner": "BA",            "sla_days": 1 },
+        "in_scope":          { "decision_owner": "Sponsor",       "sla_days": 2 },
+        "scope_expansion":   { "decision_owner": "Steering",      "sla_days": 5 },
+        "bug":               { "decision_owner": "Tech Lead",     "sla_days": 1 }
+      }
+    }
+  },
+
+  "baselines": {
+    "phase_1": {
+      "locked_by_step": 3,
+      "locked_by_node": "NODE_MOM_CONFIRMER",
+      "immutable_fields": [
+        "confirmed_business_need",
+        "confirmed_stakeholders",
+        "confirmed_success_metrics",
+        "raci_matrix"
+      ]
+    },
+    "phase_2": {
+      "locked_by_step": 7,
+      "locked_by_node": "NODE_VALUE_VALIDATOR",
+      "immutable_fields": [
+        "bpmn_architecture",
+        "data_state_modeling",
+        "srs_requirements",
+        "bdd_scenarios"
+      ]
+    }
+  }
+}

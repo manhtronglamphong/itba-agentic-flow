@@ -1,0 +1,519 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NodeContracts",
+  "description": "Strict JSON schemas for every registry node's output. The orchestrator validates each node's output against the corresponding contract before persisting to context_memory.",
+
+  "NODE_BA_APPROACH_PLANNER": {
+    "type": "object",
+    "required": ["approach_type", "execution_path", "cadence", "stakeholder_engagement", "information_management", "ba_performance_targets", "next_action"],
+    "properties": {
+      "approach_type":          { "type": "string", "enum": ["Predictive", "Adaptive", "Hybrid"] },
+      "approach_rationale":     { "type": "string" },
+      "execution_path":         { "type": "array",  "items": { "type": "string" }, "minItems": 1 },
+      "execution_path_rationale": { "type": "string" },
+      "cadence":                { "type": "object", "required": ["elicitation_style", "deliverable_formality", "review_ritual"] },
+      "stakeholder_engagement": { "type": "object", "required": ["gate_decision_owners"] },
+      "information_management": { "type": "object", "required": ["artifact_location", "retention_policy", "access_control"] },
+      "ba_performance_targets": { "type": "object" },
+      "risks_to_ba_approach":   { "type": "array" },
+      "next_action":            { "type": "string", "enum": ["PROCEED_TO_STEP_1_BACCM", "ESCALATE_FOR_SPONSOR_INPUT"] }
+    }
+  },
+
+  "NODE_BACCM_ANALYZER": {
+    "_doc": "Output must follow the 6-concept BACCM model as defined in BABOK v3 §2.1. The six concepts are equally necessary.",
+    "type": "object",
+    "required": ["baccm_analysis", "next_action"],
+    "properties": {
+      "baccm_analysis": {
+        "type": "object",
+        "required": [
+          "change",
+          "need",
+          "solution",
+          "stakeholder",
+          "value",
+          "context",
+          "interrelationship_notes",
+          "clarity_flags",
+          "engagement_classification"
+        ],
+        "properties": {
+          "change": {
+            "type": "object",
+            "required": ["statement", "change_type", "scope_boundary"],
+            "properties": {
+              "statement":      { "type": "string" },
+              "change_type":    { "type": "string", "enum": ["strategic", "operational", "regulatory", "technical", "mixed"] },
+              "scope_boundary": { "type": "string", "enum": ["Narrow", "Moderate", "Broad"] },
+              "evidence_quote": { "type": "string" },
+              "depends_on":     { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "need": {
+            "type": "object",
+            "required": ["statement", "need_class", "trigger"],
+            "properties": {
+              "statement":      { "type": "string" },
+              "need_class":     { "type": "string", "enum": ["problem", "opportunity"] },
+              "trigger":        { "type": "string" },
+              "evidence_quote": { "type": "string" },
+              "depends_on":     { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "solution": {
+            "type": "object",
+            "required": ["primary_proposal"],
+            "properties": {
+              "user_stated_preference":  { "type": ["string", "null"] },
+              "primary_proposal":        { "type": "string" },
+              "alternatives_to_explore": { "type": "array", "items": { "type": "string" } },
+              "depends_on":              { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "stakeholder": {
+            "type": "object",
+            "required": ["preliminary_list"],
+            "properties": {
+              "preliminary_list": {
+                "type":  "array",
+                "minItems": 3,
+                "items": {
+                  "type": "object",
+                  "required": ["name_or_role", "relationship", "disposition"],
+                  "properties": {
+                    "name_or_role":  { "type": "string" },
+                    "relationship":  { "type": "string", "enum": ["to_change", "to_need", "to_solution"] },
+                    "disposition":   { "type": "string", "enum": ["sponsor", "beneficiary", "adopter", "enabler", "resistor", "regulator"] },
+                    "evidence_quote":{ "type": "string" }
+                  }
+                }
+              },
+              "depends_on": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "value": {
+            "type": "object",
+            "required": ["tangible", "value_distribution"],
+            "properties": {
+              "tangible": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "object",
+                  "required": ["kpi", "baseline", "target", "measurement_method"],
+                  "properties": {
+                    "kpi":                { "type": "string" },
+                    "baseline":           { "type": ["string", "number"] },
+                    "target":             { "type": ["string", "number"] },
+                    "measurement_method": { "type": "string" }
+                  }
+                }
+              },
+              "intangible": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["description", "beneficiary_group"],
+                  "properties": {
+                    "description":       { "type": "string" },
+                    "beneficiary_group": { "type": "string" }
+                  }
+                }
+              },
+              "value_distribution": { "type": "string", "enum": ["equitable", "trade_off_required", "winner_take_most"] },
+              "depends_on":         { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "context": {
+            "type": "object",
+            "required": ["external", "internal"],
+            "properties": {
+              "external": {
+                "type": "object",
+                "required": ["regulatory", "market", "technology"],
+                "properties": {
+                  "regulatory": { "type": "array", "items": { "type": "string" } },
+                  "market":     { "type": "array", "items": { "type": "string" } },
+                  "technology": { "type": "array", "items": { "type": "string" } }
+                }
+              },
+              "internal": {
+                "type": "object",
+                "required": ["organizational", "existing_systems", "skills_available"],
+                "properties": {
+                  "organizational":   { "type": "array", "items": { "type": "string" } },
+                  "existing_systems": { "type": "array", "items": { "type": "string" } },
+                  "skills_available": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          },
+          "interrelationship_notes": {
+            "type": "object",
+            "required": [
+              "stakeholder_need_linkage",
+              "need_solution_linkage",
+              "solution_value_linkage",
+              "context_solution_fit"
+            ],
+            "properties": {
+              "stakeholder_need_linkage": { "type": "string" },
+              "need_solution_linkage":    { "type": "string" },
+              "solution_value_linkage":   { "type": "string" },
+              "context_solution_fit":     { "type": "string" }
+            }
+          },
+          "clarity_flags": {
+            "type": "object",
+            "required": ["high_confidence_areas", "requires_elicitation", "ambiguities", "blind_spots_checked"],
+            "properties": {
+              "high_confidence_areas": { "type": "array", "items": { "type": "string" } },
+              "requires_elicitation":  { "type": "array", "items": { "type": "string" } },
+              "ambiguities":           { "type": "array", "items": { "type": "string" } },
+              "blind_spots_checked": {
+                "type": "object",
+                "required": [
+                  "need_vs_solution_confusion",
+                  "missing_stakeholder_classes",
+                  "value_distribution_conflicts",
+                  "weak_need_solution_chain",
+                  "context_internal_and_external",
+                  "value_tangible_and_intangible"
+                ],
+                "properties": {
+                  "need_vs_solution_confusion":    { "type": "boolean" },
+                  "missing_stakeholder_classes":   { "type": "boolean" },
+                  "value_distribution_conflicts":  { "type": "boolean" },
+                  "weak_need_solution_chain":      { "type": "boolean" },
+                  "context_internal_and_external": { "type": "boolean" },
+                  "value_tangible_and_intangible": { "type": "boolean" }
+                }
+              }
+            }
+          },
+          "engagement_classification": {
+            "type": "string",
+            "enum": ["strategic", "operational", "mixed"]
+          },
+          "companion_technique_outputs": {
+            "type": "object",
+            "properties": {
+              "business_model_canvas_excerpt": { "type": "object" },
+              "swot_summary":                  { "type": "object" }
+            }
+          }
+        }
+      },
+      "next_action": {
+        "type": "string",
+        "enum": ["PROCEED_TO_STEP_2_STAKEHOLDERS", "ESCALATE_FOR_CLARIFICATION"]
+      },
+      "escalation_details": { "type": ["string", "null"] }
+    }
+  },
+
+  "NODE_ROOT_CAUSE_ANALYZER": {
+    "type": "object",
+    "required": ["root_cause_analysis", "next_action"],
+    "properties": {
+      "root_cause_analysis": {
+        "type": "object",
+        "required": ["five_whys_chain", "root_cause_statement", "root_cause_category", "fishbone_categorization"],
+        "properties": {
+          "five_whys_chain":        { "type": "array", "minItems": 5, "maxItems": 5 },
+          "root_cause_statement":   { "type": "string" },
+          "root_cause_category":    { "type": "string", "enum": ["People", "Process", "Technology", "Data", "Measurement"] },
+          "fishbone_categorization": { "type": "object" }
+        }
+      },
+      "confidence_level": { "type": "string", "enum": ["High", "Medium", "Low"] }
+    }
+  },
+
+  "NODE_STAKEHOLDER_IDENTIFIER": {
+    "type": "object",
+    "required": ["stakeholder_analysis"],
+    "properties": {
+      "stakeholder_analysis": {
+        "type": "object",
+        "required": ["stakeholder_list", "stakeholder_distribution", "stakeholder_segmentation"]
+      },
+      "elicitation_priority": { "type": "array" }
+    }
+  },
+
+  "NODE_RACI_POWER_GRID_MAPPER": {
+    "type": "object",
+    "required": ["raci_power_interest_analysis"],
+    "properties": {
+      "raci_power_interest_analysis": {
+        "type": "object",
+        "required": ["critical_decisions_raci", "power_interest_grid", "communication_plan_summary"]
+      }
+    }
+  },
+
+  "NODE_ELICITATION_PLANNER": {
+    "type": "object",
+    "required": ["elicitation_plan"],
+    "properties": {
+      "elicitation_plan": {
+        "type": "object",
+        "required": ["elicitation_schedule", "per_stakeholder_approach", "artifact_preparation"]
+      }
+    }
+  },
+
+  "NODE_ACTIVE_LISTENER": {
+    "type": "object",
+    "required": ["elicitation_session"],
+    "properties": {
+      "elicitation_session": {
+        "type": "object",
+        "required": ["session_metadata", "session_notes", "validated_understanding"]
+      },
+      "quality_indicators": { "type": "object" }
+    }
+  },
+
+  "NODE_MOM_CONFIRMER": {
+    "type": "object",
+    "required": ["mom_final_validation"],
+    "properties": {
+      "mom_final_validation": {
+        "type": "object",
+        "required": ["gate_checklist", "sponsor_review_status", "final_mom_document_path"],
+        "properties": {
+          "sponsor_review_status": {
+            "type": "string",
+            "enum": ["SUBMITTED", "APPROVED", "REQUIRES_REVISION"]
+          }
+        }
+      }
+    }
+  },
+
+  "NODE_AS_IS_MAPPER": {
+    "type": "object",
+    "required": ["as_is_analysis"],
+    "properties": {
+      "as_is_analysis": {
+        "type": "object",
+        "required": ["process_name", "process_diagram", "current_state_summary", "pain_points_quantified", "data_flow_mapping"]
+      }
+    }
+  },
+
+  "NODE_TO_BE_DESIGNER": {
+    "type": "object",
+    "required": ["to_be_analysis"],
+    "properties": {
+      "to_be_analysis": {
+        "type": "object",
+        "required": ["process_name", "design_rationale", "to_be_process_diagram", "process_improvements", "success_metrics_achievement"]
+      }
+    }
+  },
+
+  "NODE_GAP_ASSESSOR": {
+    "type": "object",
+    "required": ["gap_analysis"],
+    "properties": {
+      "gap_analysis": {
+        "type": "object",
+        "required": ["overall_gap_summary", "process_gap", "technology_gap", "skills_capability_gap", "organizational_gap", "data_gap", "consolidated_gap_summary"]
+      }
+    }
+  },
+
+  "NODE_BPMN_ARCHITECT": {
+    "type": "object",
+    "required": ["bpmn_architecture"],
+    "properties": {
+      "bpmn_architecture": {
+        "type": "object",
+        "required": ["process_name", "bpmn_diagram", "process_definition", "tasks_detailed", "gateways_detailed", "exception_paths", "requirements_mapping"]
+      }
+    }
+  },
+
+  "NODE_SEQUENCE_INTERACTION": {
+    "type": "object",
+    "required": ["sequence_interaction_diagrams"],
+    "properties": {
+      "sequence_interaction_diagrams": {
+        "type": "object",
+        "required": ["sequence_diagrams", "use_case_diagrams", "api_specifications", "requirements_mapping"]
+      }
+    }
+  },
+
+  "NODE_ERD_STATE_MODELER": {
+    "type": "object",
+    "required": ["data_state_modeling"],
+    "properties": {
+      "data_state_modeling": {
+        "type": "object",
+        "required": ["erd", "state_machines", "data_validation_rules", "requirements_mapping"]
+      }
+    }
+  },
+
+  "NODE_BRD_WRITER": {
+    "type": "object",
+    "required": ["brd_document_path", "executive_summary", "business_value", "risks_and_mitigation"],
+    "properties": {
+      "brd_document_path":       { "type": "string" },
+      "executive_summary":       { "type": "string" },
+      "business_value":          { "type": "object" },
+      "risks_and_mitigation":    { "type": "array" }
+    }
+  },
+
+  "NODE_SRS_BUILDER": {
+    "type": "object",
+    "required": ["srs_document_path", "functional_requirements", "non_functional_requirements", "system_interfaces"],
+    "properties": {
+      "srs_document_path":            { "type": "string" },
+      "functional_requirements":      { "type": "array" },
+      "non_functional_requirements":  { "type": "array" },
+      "system_interfaces":            { "type": "array" }
+    }
+  },
+
+  "NODE_BDD_ACCEPTANCE_CRITERIA": {
+    "type": "object",
+    "required": ["bdd_feature_files", "scenarios_count"],
+    "properties": {
+      "bdd_feature_files": { "type": "array", "items": { "type": "string" } },
+      "scenarios_count":   { "type": "integer", "minimum": 1 }
+    }
+  },
+
+  "NODE_REQUIREMENTS_TRACER": {
+    "type": "object",
+    "required": ["matrix", "anomalies", "coverage_summary", "severity_counts", "next_action"],
+    "properties": {
+      "matrix":            { "type": "array",  "items": { "type": "object", "required": ["trace_id", "coverage_status"] } },
+      "anomalies":         { "type": "object", "required": ["orphans", "unfulfilled_drivers", "uncovered_requirements", "duplicates", "baseline_drift"] },
+      "coverage_summary":  { "type": "object", "required": ["overall_coverage_pct"] },
+      "severity_counts":   { "type": "object", "required": ["BLOCKING", "HIGH", "MEDIUM", "LOW"] },
+      "next_action":       { "type": "string", "enum": ["PROCEED_TO_GATE_6", "REWORK_STEP_6", "ESCALATE_BASELINE_DRIFT"] }
+    }
+  },
+
+  "NODE_INVEST_VERIFIER": {
+    "type": "object",
+    "required": ["invest_verification"],
+    "properties": {
+      "invest_verification": {
+        "type": "object",
+        "required": ["total_requirements_reviewed", "passed_invest_criteria", "failed_invest_criteria", "detailed_review", "summary"]
+      }
+    }
+  },
+
+  "NODE_VALUE_VALIDATOR": {
+    "type": "object",
+    "required": ["value_validation"],
+    "properties": {
+      "value_validation": {
+        "type": "object",
+        "required": ["business_value_alignment", "requirements_traceability", "scope_consistency", "phase_gate_2_decision"],
+        "properties": {
+          "phase_gate_2_decision": {
+            "type": "object",
+            "required": ["phase_2_gate_status"],
+            "properties": {
+              "phase_2_gate_status": {
+                "type": "string",
+                "enum": ["PASS", "FAIL", "CONDITIONAL_PASS"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+
+  "NODE_SOLUTION_PROPOSER": {
+    "type": "object",
+    "required": ["solution_options", "recommendation"],
+    "properties": {
+      "solution_options": { "type": "array", "minItems": 2, "maxItems": 4 },
+      "recommendation":   { "type": "object", "required": ["recommended_option", "rationale"] }
+    }
+  },
+
+  "NODE_IMPACT_RISK_ANALYZER": {
+    "type": "object",
+    "required": ["impact_and_risk_analysis"],
+    "properties": {
+      "impact_and_risk_analysis": {
+        "type": "object",
+        "required": ["selected_solution", "risks", "impacts", "dependencies", "decision_gates"]
+      }
+    }
+  },
+
+  "NODE_HANDOFF_PRESENTER": {
+    "type": "object",
+    "required": ["handoff_package"],
+    "properties": {
+      "handoff_package": {
+        "type": "object",
+        "required": ["sprint_planning_deck", "developer_handbook", "feature_backlog", "risk_register"]
+      }
+    }
+  },
+
+  "NODE_CHANGE_REQUEST_MANAGER": {
+    "type": "object",
+    "required": ["change_request_analysis"],
+    "properties": {
+      "change_request_analysis": {
+        "type": "object",
+        "required": ["cr_id", "scope_assessment", "decision"],
+        "properties": {
+          "decision": {
+            "type": "object",
+            "required": ["recommendation"],
+            "properties": {
+              "recommendation": {
+                "type": "string",
+                "enum": ["APPROVE", "CONDITIONAL_APPROVE", "DEFER", "REJECT"]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+
+  "NODE_KPI_METRICS_TRACKER": {
+    "type": "object",
+    "required": ["kpi_performance_report"],
+    "properties": {
+      "kpi_performance_report": {
+        "type": "object",
+        "required": ["reporting_period", "kpi_results", "overall_success_rate", "business_value_realization"]
+      }
+    }
+  },
+
+  "NODE_SOLUTION_LIMITATION_ASSESSOR": {
+    "type": "object",
+    "required": ["kpi_delta_analysis", "solution_limitations", "enterprise_limitations", "risk_calibration", "recommended_actions", "overall_verdict", "next_action"],
+    "properties": {
+      "kpi_delta_analysis":      { "type": "array",  "items": { "type": "object", "required": ["kpi", "status"] } },
+      "solution_limitations":    { "type": "array",  "items": { "type": "object", "required": ["id", "severity"] } },
+      "enterprise_limitations":  { "type": "array",  "items": { "type": "object", "required": ["id", "category", "severity"] } },
+      "risk_calibration":        { "type": "object", "required": ["risks_that_fired", "risks_that_didnt_fire", "surprise_risks"] },
+      "recommended_actions":     { "type": "array",  "items": { "type": "object", "required": ["id", "action_type", "priority_score"] } },
+      "case_study_draft_path":   { "type": "string" },
+      "overall_verdict":         { "type": "string", "enum": ["SUCCESS", "PARTIAL_SUCCESS", "UNDERPERFORMING", "FAILED"] },
+      "next_action":             { "type": "string", "enum": ["CLOSE_OUT", "TRIGGER_NEW_CR", "ENTERPRISE_ESCALATION"] }
+    }
+  }
+}

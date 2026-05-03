@@ -1,0 +1,393 @@
+{
+  "_meta": {
+    "node_id": "NODE_BACCM_ANALYZER",
+    "step": 1,
+    "phase": "phase_1_initiation",
+    "produced_at": "2026-04-27T00:00:00Z",
+    "upstream_inputs": ["NODE_BA_APPROACH_PLANNER"],
+    "policy_compliance": "knowledge_base/00_governance/EVIDENCE_GROUNDING_POLICY.md — self-checked before output",
+    "grounding_violations_from_prior_run": "workspace/feedback_loop/NODE_BACCM_ANALYZER__grounding_violations.json (9 violations in prior run; this revised output applies policy fully)"
+  },
+
+  "baccm_analysis": {
+
+    "change": {
+      "statement": "Tích hợp tính năng mua bán Chứng Chỉ Quỹ (CCQ) vào ứng dụng MoMo, cho phép người dùng thực hiện giao dịch đơn vị quỹ mở trực tiếp trong hành trình quản lý tài chính số — mở rộng định vị của MoMo từ ví điện tử/payment app sang nền tảng đầu tư cá nhân.",
+      "change_type": "strategic",
+      "scope_boundary": "Broad",
+      "evidence_quote": "\"xây dựng luồng mua bán Chứng Chỉ Quỹ trên app MoMo\"",
+      "evidence": {
+        "tier": "T2",
+        "source": "request.incoming_request (user message 2026-04-27)"
+      },
+      "depends_on": ["need"]
+    },
+
+    "need": {
+      "statement": "Người dùng MoMo hiện không thể đầu tư vào quỹ mở trực tiếp trong app — muốn tiếp cận sản phẩm CCQ phải dùng kênh riêng biệt (ngân hàng, công ty chứng khoán, app đầu tư độc lập), gây ra sự gián đoạn trong hành trình quản lý tài chính số và khiến MoMo mất cơ hội giữ chân người dùng trong hệ sinh thái.",
+      "need_class": "opportunity",
+      "trigger": "MoMo chủ động mở rộng danh mục sản phẩm tài chính — đây là new_initiative, tính năng CCQ chưa tồn tại trên platform.",
+      "evidence_quote": "\"tính năng hoàn toàn mới, chưa có trên MoMo\"",
+      "evidence": {
+        "tier": "T2",
+        "source": "workspace/context_memory/NODE_BA_APPROACH_PLANNER.json → execution_path_rationale"
+      },
+      "depends_on": ["stakeholder", "context"]
+    },
+
+    "solution": {
+      "user_stated_preference": "\"Xây dựng luồng mua bán\" — người dùng ngụ ý một in-app transactional flow cho phép mua và bán đơn vị quỹ mở trực tiếp trong app MoMo.",
+      "primary_proposal": "TBD — mô hình phân phối CCQ phù hợp chưa thể xác định đến khi elicit yêu cầu pháp lý (licensing path) và AMC partnership. Đây là biến số kiến trúc quan trọng nhất của toàn bộ solution.",
+      "alternatives_to_explore": [
+        "Model A — MoMo tự xin cấp phép đại lý phân phối CCQ theo Luật Chứng khoán: quy trình/điều kiện/timeline cần elicit từ UBCKNN",
+        "Model B — MoMo hợp tác với đại lý phân phối CCQ đã có phép (CTCK/ngân hàng): MoMo làm kênh số, đối tác chịu license",
+        "Model C — White-label/API integration với nền tảng CTCK hiện hữu: nhanh nhất về pháp lý, phụ thuộc nhiều vào partner"
+      ],
+      "alternatives_evidence": {
+        "tier": "T2",
+        "source": "workspace/context_memory/NODE_BA_APPROACH_PLANNER.json → risks_to_ba_approach[0]: 'UBCKNN chưa có hướng dẫn rõ về phân phối CCQ qua ví điện tử'"
+      },
+      "depends_on": ["need", "context"]
+    },
+
+    "stakeholder": {
+      "preliminary_list": [
+        {
+          "name_or_role": "Người dùng MoMo muốn đầu tư (Retail Investors / First-time Investors)",
+          "relationship": "to_need",
+          "disposition": "beneficiary",
+          "evidence_quote": "\"xây dựng luồng mua bán Chứng Chỉ Quỹ trên app MoMo\" — tính năng trực tiếp phục vụ người dùng app",
+          "evidence": { "tier": "T2", "source": "request.incoming_request" }
+        },
+        {
+          "name_or_role": "MoMo Product & Engineering Team",
+          "relationship": "to_change",
+          "disposition": "adopter",
+          "evidence_quote": "INFERRED: MoMo là chủ thể thực hiện thay đổi; build trên app MoMo",
+          "evidence": {
+            "tier": "T3",
+            "marker": "INFERRED",
+            "reasoning_chain": [
+              "Request đến từ phía MoMo — app MoMo là platform thực hiện",
+              "Team product/engineering của MoMo là implementer mặc định"
+            ],
+            "confidence": "HIGH"
+          }
+        },
+        {
+          "name_or_role": "AMC Partners (Công ty Quản lý Quỹ)",
+          "relationship": "to_solution",
+          "disposition": "enabler",
+          "evidence_quote": "\"Đại diện AMC Partner\" trong gate_decision_owners",
+          "evidence": {
+            "tier": "T2",
+            "source": "workspace/context_memory/NODE_BA_APPROACH_PLANNER.json → stakeholder_engagement.gate_decision_owners.gate_3",
+            "supplementary_inferred": {
+              "tier": "T3",
+              "marker": "INFERRED",
+              "reasoning_chain": [
+                "CCQ là sản phẩm do AMC phát hành — không có AMC thì không có sản phẩm để phân phối",
+                "Bất kỳ model phân phối nào trong 3 alternatives đều yêu cầu quan hệ pháp lý với AMC"
+              ],
+              "confidence": "HIGH"
+            }
+          }
+        },
+        {
+          "name_or_role": "UBCKNN (Ủy ban Chứng khoán Nhà nước) — Regulator",
+          "relationship": "to_change",
+          "disposition": "regulator",
+          "evidence_quote": "\"UBCKNN Liaison\" trong gate_decision_owners.gate_8; \"quy định của UBCKNN\" trong approach_rationale",
+          "evidence": {
+            "tier": "T2",
+            "source": "workspace/context_memory/NODE_BA_APPROACH_PLANNER.json → stakeholder_engagement.gate_decision_owners.gate_8 + approach_rationale"
+          }
+        },
+        {
+          "name_or_role": "MoMo Compliance / Legal Team",
+          "relationship": "to_change",
+          "disposition": "enabler",
+          "evidence_quote": "\"Head of Compliance\" trong gate_3 decision owners",
+          "evidence": {
+            "tier": "T2",
+            "source": "workspace/context_memory/NODE_BA_APPROACH_PLANNER.json → stakeholder_engagement.gate_decision_owners.gate_3"
+          }
+        },
+        {
+          "name_or_role": "Nhà đầu tư đang dùng kênh truyền thống (Existing fund investors via banks/brokers)",
+          "relationship": "to_need",
+          "disposition": "beneficiary",
+          "evidence_quote": "INFERRED: nhóm migration target — sẽ switch sang MoMo nếu UX vượt trội",
+          "evidence": {
+            "tier": "T3",
+            "marker": "INFERRED",
+            "reasoning_chain": [
+              "CCQ hiện phân phối qua ngân hàng và CTCK — có thị trường sẵn",
+              "MoMo muốn capture share từ segment này",
+              "Đây là beneficiary group thứ hai, khác với first-time investors"
+            ],
+            "confidence": "MEDIUM"
+          }
+        }
+      ],
+      "gate_check": "6 stakeholders identified: ≥1 beneficiary (Retail Investors) ✓, ≥1 adopter (MoMo Product Team) ✓, ≥1 regulator (UBCKNN) ✓",
+      "depends_on": ["need", "solution", "change"]
+    },
+
+    "value": {
+      "tangible": [
+        {
+          "kpi": "Doanh thu từ phí phân phối CCQ (distribution fee revenue)",
+          "baseline": "0 VND",
+          "baseline_evidence": { "tier": "T2", "justification": "New feature chưa tồn tại — baseline = 0 trivially derivable từ 'tính năng hoàn toàn mới'" },
+          "target": "TBD — phụ thuộc (a) fee rate thương lượng với AMC, (b) AUM dự kiến, (c) model phân phối được chọn. Không thể quantify mà không có data nội bộ MoMo.",
+          "target_evidence": { "tier": "T3", "marker": "INFERRED", "confidence": "LOW", "promoted_to_elicitation": true, "elicitation_question": "Sponsor & CFO MoMo: fee schedule dự kiến từ AMC negotiation + AUM target 12 tháng từ business case nội bộ." },
+          "measurement_method": "Revenue report từ hệ thống phân phối CCQ, đối chiếu với sao kê định kỳ từ AMC/transfer agent."
+        },
+        {
+          "kpi": "Số nhà đầu tư cá nhân active hàng tháng trên MoMo (Monthly Active Investors — MAI)",
+          "baseline": "0 người",
+          "baseline_evidence": { "tier": "T2", "justification": "Tính năng chưa tồn tại → baseline = 0" },
+          "target": "TBD — cần MoMo Product Strategy team define dựa trên (a) MoMo MAU hiện tại (chưa được cung cấp), (b) giả định conversion rate từ MAU → investor, (c) marketing investment.",
+          "target_evidence": { "tier": "T3", "marker": "INFERRED", "confidence": "LOW", "promoted_to_elicitation": true, "elicitation_question": "MoMo Product Lead: (1) MoMo MAU baseline, (2) conversion rate assumption từ precedent sản phẩm tài chính khác (insurance/lending), (3) user acquisition target cho Investment tab." },
+          "measurement_method": "Distinct user_id thực hiện ≥1 giao dịch CCQ trong tháng; tracked trong MoMo analytics platform (existing infrastructure)."
+        },
+        {
+          "kpi": "Tổng AUM qua kênh MoMo (Assets Under Management)",
+          "baseline": "0 VND",
+          "baseline_evidence": { "tier": "T2", "justification": "New feature → baseline = 0" },
+          "target": "TBD — phụ thuộc AMC partnership, số quỹ available, marketing, và adoption. Không thể estimate mà không có sponsor business case.",
+          "target_evidence": { "tier": "T3", "marker": "INFERRED", "confidence": "LOW", "promoted_to_elicitation": true, "elicitation_question": "Sponsor + AMC partners: AUM target theo từng quỹ và tổng portfolio tại 6 tháng và 12 tháng." },
+          "measurement_method": "NAV × đơn vị quỹ người dùng MoMo đang nắm giữ; báo cáo từ AMC system T+1 mỗi ngày làm việc."
+        }
+      ],
+      "tangible_gate_flag": "⚠️ GATE_1 BLOCKER: Baseline hợp lệ (= 0, justified). Measurement method đầy đủ. Tuy nhiên targets đều TBD/INFERRED-LOW → vi phạm gate criterion 'must be quantified'. → ESCALATE required.",
+      "intangible": [
+        {
+          "description": "MoMo củng cố định vị 'financial super-app' — competing on wealth management segment alongside payment",
+          "beneficiary_group": "MoMo brand & business strategy"
+        },
+        {
+          "description": "Người dùng nhận trải nghiệm tài chính tích hợp (chi tiêu + tích lũy + đầu tư) trong một app — giảm cognitive load, tăng platform loyalty",
+          "beneficiary_group": "Retail Investors (MoMo users)"
+        },
+        {
+          "description": "Tăng tín nhiệm với đối tác tài chính và UBCKNN — MoMo là kênh phân phối tài chính có kiểm soát, không chỉ là payment app",
+          "beneficiary_group": "MoMo (institutional credibility)"
+        }
+      ],
+      "value_distribution": "trade_off_required",
+      "value_distribution_note": "INFERRED MEDIUM: Retail Investors được hưởng lợi rõ ràng. Trade-off tiềm năng: settlement T+N ngày + UX phức tạp hơn payment có thể tạo friction cho users không quen đầu tư. Cần UX research xác nhận — không phải zero-sum, có thể resolve qua design tốt.",
+      "value_distribution_evidence": { "tier": "T3", "marker": "INFERRED", "confidence": "MEDIUM" },
+      "depends_on": ["solution", "stakeholder", "context"]
+    },
+
+    "context": {
+      "external": {
+        "regulatory": [
+          {
+            "item": "Luật Chứng khoán 2019 — khung pháp lý chứng khoán VN, yêu cầu giấy phép phân phối CCQ",
+            "evidence": { "tier": "T2", "source": "NODE_BA_APPROACH_PLANNER → approach_rationale", "caveat": "Số hiệu Luật 54/2019/QH14 chưa cross-check trong KB — cần verify trước khi cite trong BRD" }
+          },
+          {
+            "item": "Nghị định 13/2023/NĐ-CP — Bảo vệ dữ liệu cá nhân: yêu cầu DPIA, explicit consent, thông báo vi phạm 72h, kiểm soát cross-border data",
+            "evidence": { "tier": "T1", "source": "knowledge_base/03_compliance/vietnam/decree_13_2023_personal_data.md" }
+          },
+          {
+            "item": "Nghị định 53/2022/NĐ-CP (An ninh mạng — data localization) — có thể áp dụng nếu MoMo lưu dữ liệu đầu tư trên cloud nước ngoài",
+            "evidence": { "tier": "T1", "source": "knowledge_base/03_compliance/vietnam/decree_13_2023_personal_data.md → Related section" }
+          },
+          {
+            "item": "Yêu cầu eKYC cho phân phối chứng khoán — tiêu chuẩn định danh có thể cao hơn eKYC payment hiện tại của MoMo; cần xác định delta",
+            "evidence": {
+              "tier": "T2",
+              "source": "NODE_BA_APPROACH_PLANNER → risks_to_ba_approach[3]",
+              "supplementary": { "tier": "T3", "marker": "INFERRED", "confidence": "MEDIUM", "promoted_to_elicitation": true }
+            }
+          },
+          {
+            "item": "Settlement cycle giao dịch CCQ (T+N ngày) — không real-time; số ngày chính xác chưa được xác thực",
+            "evidence": { "tier": "T3", "marker": "INFERRED", "reasoning_chain": ["CCQ không phải instant payment — là market convention", "Số T+ cụ thể phụ thuộc loại quỹ và quy định AMC/UBCKNN"], "confidence": "MEDIUM", "promoted_to_elicitation": true }
+          }
+        ],
+        "market": [
+          {
+            "item": "Xu hướng super-app tài chính ĐNA: GrabInvest, Sea Money, GoPay đã mở rộng sang wealth management — MoMo có precedent khu vực để theo",
+            "evidence": { "tier": "T3", "marker": "INFERRED", "reasoning_chain": ["Tên app là public knowledge, verifiable qua báo chí tài chính ĐNA", "Xu hướng được thảo luận rộng rãi trong fintech media"], "confidence": "MEDIUM", "note": "Để nâng T1 cần thêm case study vào knowledge_base/06_case_studies/" }
+          },
+          {
+            "item": "Quy mô thị trường CCQ Việt Nam và tỷ lệ penetration đầu tư quỹ — CHƯA CÓ SỐ LIỆU TRONG KB",
+            "evidence": { "tier": "T3", "marker": "INFERRED", "confidence": "LOW", "promoted_to_elicitation": true, "elicitation_question": "Sponsor cung cấp: (1) NAV thị trường CCQ tổng hợp từ UBCKNN Annual Report / VFMA, (2) tỷ lệ dân số VN đầu tư quỹ từ World Bank financial inclusion / UBCKNN, (3) competitive user base data cho Finhay/Tikop/TCBS EasyInvest." }
+          }
+        ],
+        "technology": [
+          {
+            "item": "Mobile-first investment UX — CCQ có complexity cao hơn payment (NAV, T+N, risk disclosure, suitability check); first-time investors cần guided onboarding",
+            "evidence": { "tier": "T3", "marker": "INFERRED", "reasoning_chain": ["CCQ inherently phức tạp hơn payment — NAV fluctuates, settlement delayed", "First-time investor segment cần khác với payment flow"], "confidence": "HIGH" }
+          },
+          {
+            "item": "API integration với hệ thống AMC / transfer agent — proprietary systems, không có API standard thống nhất tại VN; custom integration required",
+            "evidence": { "tier": "T3", "marker": "INFERRED", "reasoning_chain": ["NODE_BA_APPROACH_PLANNER đã identify risk này", "Fund admin systems là proprietary"], "confidence": "MEDIUM", "promoted_to_elicitation": true }
+          }
+        ]
+      },
+      "internal": {
+        "organizational": [
+          {
+            "item": "New_initiative — CCQ tính năng hoàn toàn mới, cần build new product capability",
+            "evidence": { "tier": "T2", "source": "NODE_BA_APPROACH_PLANNER → execution_path_rationale" }
+          },
+          {
+            "item": "MoMo có precedent phân phối sản phẩm tài chính khác (bảo hiểm, vay tiêu dùng) — có thể leverage compliance process và partnership model",
+            "evidence": { "tier": "T3", "marker": "INFERRED", "reasoning_chain": ["NODE_BA_APPROACH_PLANNER đề cập tái dụng mô hình partnership", "MoMo Bảo Hiểm là public knowledge"], "confidence": "HIGH", "post_hoc_citation_needed": "knowledge_base/06_case_studies/ — chưa có MoMo insurance case study" }
+          },
+          {
+            "item": "Risk: Scope creep từ Product team (robo-advisory, margin trading trong v1)",
+            "evidence": { "tier": "T2", "source": "NODE_BA_APPROACH_PLANNER → risks_to_ba_approach[2]" }
+          }
+        ],
+        "existing_systems": [
+          {
+            "item": "MoMo Core Wallet + Payment Platform — existing fiat infrastructure cho settlement tiền mặt phần CCQ transaction",
+            "evidence": { "tier": "T3", "marker": "INFERRED", "reasoning_chain": ["MoMo là ví điện tử với payment infrastructure đang vận hành", "Mua CCQ = debit ví; bán CCQ = credit ví"], "confidence": "HIGH" }
+          },
+          {
+            "item": "MoMo eKYC System — cần delta assessment so với tiêu chuẩn KYC chứng khoán",
+            "evidence": { "tier": "T2", "source": "NODE_BA_APPROACH_PLANNER → risks_to_ba_approach[3]" }
+          },
+          {
+            "item": "AMC core systems (fund management / transfer agent / NAV engine) — external, proprietary; AMC partner cụ thể chưa được chọn nên integration scope chưa xác định",
+            "evidence": { "tier": "T3", "marker": "INFERRED", "confidence": "MEDIUM", "promoted_to_elicitation": true }
+          }
+        ],
+        "skills_available": [
+          {
+            "item": "MoMo có đội ngũ mobile engineering, product design, compliance fintech",
+            "evidence": { "tier": "T3", "marker": "INFERRED", "reasoning_chain": ["MoMo là leading fintech VN với complex app đang vận hành → có engineering/product team"], "confidence": "HIGH" }
+          },
+          {
+            "item": "Securities distribution expertise — CHƯA XÁC NHẬN: không biết MoMo có internal securities specialist chưa",
+            "evidence": { "tier": "T3", "marker": "INFERRED", "confidence": "LOW", "promoted_to_elicitation": true, "elicitation_question": "CPO/HR MoMo: có internal team/individual nào background securities/fund distribution không? Hay cần hire external?" }
+          }
+        ]
+      },
+      "depends_on": []
+    },
+
+    "interrelationship_notes": {
+      "stakeholder_need_linkage": "Retail Investors express need chính (tiền trong ví MoMo, muốn đầu tư, barrier là phải ra ngoài app). AMC Partners express need từ phía supply (muốn kênh phân phối số rộng hơn để tăng AUM). Hai stakeholders tạo ra market pull từ cả hai phía.",
+      "need_solution_linkage": "Need (không thể đầu tư CCQ trong app) → Solution (tích hợp luồng mua/bán). Chain 1 hop, rõ ràng. Primary proposal TBD là deliberate — BA không jump vào solution trước khi licensing path được clarify. Chain strength = STRONG khi solution được define.",
+      "solution_value_linkage": "Solution → Value rõ ràng cho Retail Investors (convenience) và MoMo (revenue + retention). Trade-off: settlement T+N + UX phức tạp hơn payment có thể tạo friction. Không phải zero-sum — resolvable qua UX design. KPI targets TBD: giá trị được chứng minh bằng existence (intangible), số liệu cụ thể cần business case.",
+      "context_solution_fit": "Critical risk: Luật Chứng khoán yêu cầu licensing → Model phân phối là architectural decision nền tảng; chọn sai model = redesign toàn bộ. Nghị định 13/2023 (T1) sẽ trigger DPIA tại step_8. eKYC delta là unknown risk cần quantify ở step_4 AS-IS mapping. Settlement cycle T+N ảnh hưởng UX design ở step_5."
+    },
+
+    "clarity_flags": {
+      "high_confidence_areas": [
+        "Change type = strategic — T2 rõ ràng",
+        "Need class = opportunity (new product) — T2 rõ ràng",
+        "Retail Investors là primary beneficiary — T2 từ request",
+        "AMC Partners là required enabler — T3 HIGH confidence",
+        "UBCKNN là regulator — T2 từ NODE_BA_APPROACH_PLANNER",
+        "Nghị định 13/2023 áp dụng — T1 confirmed",
+        "Nghị định 53/2022 (data localization) có thể áp dụng — T1 confirmed",
+        "Baseline = 0 cho tất cả KPI (new feature) — T2 justified",
+        "Scope creep risk (robo-advisory, margin) — T2 từ upstream node",
+        "Execution path = full 0→10, approach = Hybrid — T2 từ NODE_BA_APPROACH_PLANNER"
+      ],
+      "requires_elicitation": [
+        "[CRITICAL BLOCKER] Mô hình phân phối CCQ (licensing path: Model A/B/C) — blocks solution design, feasibility, và timeline estimate",
+        "[CRITICAL BLOCKER] KPI targets 12 tháng (MAI, AUM, revenue) — sponsor phải provide/approve; không thể quantify mà không có MoMo internal data",
+        "AMC partner(s) cụ thể MoMo đang đàm phán — blocks technical integration scope",
+        "Delta eKYC requirements (chứng khoán vs. payment) — quantify investment needed",
+        "Settlement cycle chính xác (T+N ngày) theo loại quỹ + văn bản pháp lý",
+        "Quy mô thị trường CCQ VN và penetration statistics — cần cho business case (không có trong KB)",
+        "Competitive intelligence: user base/adoption rate của Finhay, Tikop, TCBS EasyInvest",
+        "MoMo có internal securities expertise chưa?",
+        "Scope v1: chỉ open-end funds hay cả ETF? Portfolio tracking included? Tax reporting?",
+        "Official requester identity: ai là product sponsor (PM? CPO?) — cần để xác định gate approval authority"
+      ],
+      "ambiguities": [
+        "Request nói 'luồng mua bán' — phạm vi chưa rõ: chỉ open-end funds hay cả ETF/bonds?",
+        "MVP scope vs. roadmap chưa được define (portfolio tracking, dividend display, tax reporting, secondary market)",
+        "Không có requester chỉ định trong request — chưa biết ai có authority approve gate"
+      ],
+      "blind_spots_checked": {
+        "need_vs_solution_confusion": true,
+        "missing_stakeholder_classes": true,
+        "value_distribution_conflicts": true,
+        "weak_need_solution_chain": true,
+        "context_internal_and_external": true,
+        "value_tangible_and_intangible": true
+      },
+      "blind_spots_notes": {
+        "need_vs_solution_confusion": "PASSED — request 'xây dựng luồng' là solution-framed. Extracted underlying need: 'người dùng không thể đầu tư CCQ trong app'. primary_proposal = TBD: không jump vào solution sớm.",
+        "missing_stakeholder_classes": "PASSED — identified: beneficiary (Retail Investors), adopter (MoMo Product Team), enabler (AMC Partners, Compliance Team), regulator (UBCKNN), secondary beneficiary (existing investors).",
+        "value_distribution_conflicts": "PASSED — trade-off identified và flagged: settlement delay/UX complexity vs. convenience. value_distribution = trade_off_required.",
+        "weak_need_solution_chain": "PASSED — 1-hop chain, direct. TBD primary_proposal là deliberate deferral, không phải weak chain.",
+        "context_internal_and_external": "PASSED — external (5 regulatory, 2 market, 2 tech) + internal (3 organizational, 3 systems, 2 skills). Both non-empty.",
+        "value_tangible_and_intangible": "PASSED — 3 tangible KPIs + 3 intangible benefits. Tangible targets TBD → elicitation, không bịa đặt."
+      }
+    },
+
+    "engagement_classification": "strategic",
+    "engagement_classification_justification": "New product line trong lĩnh vực tài chính có kiểm soát pháp lý (chứng khoán), yêu cầu regulatory licensing, multi-party AMC partnership, và ảnh hưởng chiến lược định vị thị trường MoMo.",
+    "engagement_classification_evidence": { "tier": "T2", "source": "NODE_BA_APPROACH_PLANNER → execution_path_rationale + approach_rationale" },
+
+    "companion_technique_outputs": {
+      "business_model_canvas_excerpt": {
+        "value_proposition": "Cho phép người dùng MoMo đầu tư vào quỹ mở ngay trong app — không cần tài khoản chứng khoán riêng, không cần ra ngoài app — đơn giản hóa barrier to entry cho nhà đầu tư cá nhân.",
+        "customer_segments": [
+          "First-time investors: người dùng MoMo có thu nhập khả dụng, chưa có kinh nghiệm đầu tư",
+          "Existing investors: đang dùng kênh khác, muốn consolidate sang một app duy nhất"
+        ],
+        "key_activities": [
+          "Thiết lập distribution agreement pháp lý với AMC partners [CRITICAL PATH]",
+          "Xác định và execute licensing path theo Luật Chứng khoán",
+          "Build & integrate in-app CCQ transaction flow (mua/bán/portfolio view)",
+          "Delta eKYC upgrade nếu cần (pending assessment)",
+          "DPIA compliance per Nghị định 13/2023 [T1 mandatory]"
+        ],
+        "evidence": { "tier": "T2+T3", "source": "Derived from request (T2) + NODE_BA_APPROACH_PLANNER (T2) + INFERRED context (T3)" }
+      },
+      "swot_summary": {
+        "strengths": [
+          "MoMo có user base quy mô lớn [T3 INFERRED HIGH — exact số cần MoMo internal data]",
+          "Existing wallet infrastructure giảm friction payment cho CCQ transactions [T3 INFERRED HIGH]",
+          "Brand recognition trong fintech/payment tại VN [T3 INFERRED HIGH — public knowledge]"
+        ],
+        "weaknesses": [
+          "Chưa xác nhận được MoMo có internal securities expertise [T3 INFERRED LOW — cần verify]",
+          "eKYC hiện tại có thể không đủ tiêu chuẩn chứng khoán — unknown investment needed [T2 từ NODE_BA_APPROACH_PLANNER]",
+          "Settlement T+N ngày có thể tạo friction với payment UX expectations [T3 INFERRED MEDIUM]"
+        ],
+        "opportunities": [
+          "First-mover trong super-app + investment VN [T3 INFERRED MEDIUM — cần competitive scan xác nhận]",
+          "Wallet stickiness: tiền đầu tư qua MoMo giữ user trong ecosystem lâu hơn [T3 INFERRED HIGH]",
+          "Cross-sell với insurance/lending đang có trên MoMo [T3 INFERRED HIGH]"
+        ],
+        "threats": [
+          "Regulatory ambiguity: UBCKNN chưa có guidance rõ về ví điện tử phân phối CCQ [T2: NODE_BA_APPROACH_PLANNER risk #1]",
+          "AMC integration complexity — specs có thể thay đổi giữa chừng [T2: NODE_BA_APPROACH_PLANNER risk #2]",
+          "Competitor response từ Finhay/Tikop/TCBS EasyInvest [T3 INFERRED MEDIUM]"
+        ]
+      }
+    }
+  },
+
+  "evidence_summary": {
+    "T1_claims": 3,
+    "T1_sources": ["decree_13_2023_personal_data.md (x2)", "decree_13_2023_personal_data.md → Related: Nghị định 53/2022"],
+    "T2_claims": 14,
+    "T2_source_nodes": ["request.incoming_request", "NODE_BA_APPROACH_PLANNER (approach_rationale, execution_path_rationale, risks_to_ba_approach, stakeholder_engagement)"],
+    "T3_inferred_total": 19,
+    "T3_high_confidence": 8,
+    "T3_medium_confidence": 8,
+    "T3_low_confidence": 3,
+    "open_elicitation_items": 10,
+    "critical_blockers_for_gate": 2,
+    "grounding_policy_check": "PASSED — no unsourced numbers, no fabricated statistics, all claims tagged T1/T2/T3"
+  },
+
+  "next_action": "ESCALATE_FOR_CLARIFICATION",
+  "escalation_details": "Gate_1 KHÔNG ĐẠT — 2 CRITICAL BLOCKERS: (1) value.tangible tất cả KPI targets = TBD/INFERRED-LOW, vi phạm criterion 'must be quantified' — cần sponsor approve business targets từ MoMo internal planning; (2) solution.primary_proposal = TBD vì licensing path chưa xác định — đây là architectural decision nền tảng, không thể proceed vào step_2 mà không có hướng đi này. KHUYẾN NGHỊ: tổ chức Pre-Elicitation session với CPO MoMo + Head of Compliance trước step_2, tập trung vào (a) quyết định mô hình phân phối CCQ, (b) approve KPI targets sơ bộ. 10 elicitation items còn lại sẽ được xử lý đầy đủ tại step_3 (NODE_ELICITATION_PLANNER + NODE_ACTIVE_LISTENER + NODE_MOM_CONFIRMER)."
+}

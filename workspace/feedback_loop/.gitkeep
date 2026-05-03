@@ -1,0 +1,7 @@
+# feedback_loop/
+# Validation signals from Step 7 (INVEST + Value Validator) and Step 10 (KPI Tracker).
+# Filename conventions:
+#   {NODE_ID}__contradictions.json   — gate-fail details
+#   {NODE_ID}__remediation.json      — requested fixes
+#   step_7_validation_report.json    — final Phase-2 gate result
+#   step_10_kpi_report.json          — post-go-live outcome

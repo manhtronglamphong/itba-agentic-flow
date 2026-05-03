@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "node_id": "NODE_BA_APPROACH_PLANNER",
+    "step": 0,
+    "produced_at": "2026-04-24T09:05:00Z",
+    "request_summary": "Xây dựng luồng mua bán Chứng Chỉ Quỹ trên app MoMo"
+  },
+  "approach_type": "Hybrid",
+  "approach_rationale": "Sáng kiến này vừa chịu sự điều tiết chặt chẽ của pháp luật chứng khoán Việt Nam (Luật Chứng khoán 2019, quy định của UBCKNN) — đòi hỏi phương pháp Predictive với baseline cố định cho phần compliance — vừa mang tính khám phá sản phẩm cao (UX luồng đầu tư, onboarding nhà đầu tư lần đầu) — phù hợp phương pháp Adaptive với sprint iterations. Kết hợp Hybrid giúp kiểm soát rủi ro pháp lý đồng thời không làm chậm velocity của đội product.",
+  "execution_path": [
+    "step_0", "step_1", "step_2", "step_3",
+    "step_4", "step_5", "step_6", "step_7",
+    "step_8", "step_9", "step_10"
+  ],
+  "execution_path_rationale": "Đây là new_initiative (tính năng hoàn toàn mới, chưa có trên MoMo) → full path 0→10. Không override default path. Lưu ý: step_3 (MOM gate_3) và step_7 (gate_7) PHẢI có human approval vì sản phẩm liên quan đến tài sản tài chính của người dùng.",
+  "cadence": {
+    "elicitation_style": "hybrid",
+    "elicitation_note": "One-shot workshop cho phần regulatory/compliance (mời đội pháp chế + đại diện AMC). Iterative sprint reviews cho phần UX/product flow.",
+    "deliverable_formality": "mixed",
+    "deliverable_note": "Full BRD + SRS cho phần regulatory scope (UBCKNN yêu cầu documentation đầy đủ). Lightweight user stories cho UX iterations.",
+    "review_ritual": "hybrid",
+    "review_note": "Live steering committee tại gate_3 và gate_7 (có CFO + Compliance Lead tham dự). Async MOM cho các review thông thường."
+  },
+  "stakeholder_engagement": {
+    "gate_decision_owners": {
+      "gate_3": "CPO MoMo + Head of Compliance + Đại diện AMC Partner",
+      "gate_7": "CPO MoMo + CTO MoMo + CFO MoMo",
+      "gate_8": "CEO/CPO MoMo + CFO + CTO + UBCKNN Liaison",
+      "gate_10": "CPO MoMo + Head of Investment Products"
+    },
+    "cr_escalation_sla_override": {
+      "regulatory_scope_change": {
+        "decision_owner": "Head of Compliance + External Legal Counsel",
+        "sla_days": 3,
+        "note": "Thay đổi liên quan đến quy định pháp lý cần tham vấn pháp lý độc lập"
+      }
+    }
+  },
+  "information_management": {
+    "artifact_location": "workspace/artifacts/",
+    "retention_policy": "All artifacts retained minimum 5 years per Vietnam securities regulations (Luật Chứng khoán 2019 Art. 10)",
+    "access_control": "BRD/SRS: read for dev team; write-lock after gate approval. Regulatory docs: Compliance team only."
+  },
+  "ba_performance_targets": {
+    "time_to_mom_days": 14,
+    "gate_cycle_time_days": 5,
+    "max_acceptable_cr_churn": 15,
+    "note": "14-day MOM target accounting for regulatory stakeholder availability. CR churn capped at 15% given fixed regulatory constraints."
+  },
+  "risks_to_ba_approach": [
+    {
+      "risk": "UBCKNN chưa có hướng dẫn rõ ràng về phân phối CCQ qua ví điện tử",
+      "mitigation": "Đưa vào requires_elicitation ngay từ step_1; mời UBCKNN Liaison tham gia gate_3 workshop"
+    },
+    {
+      "risk": "AMC partners có thể thay đổi yêu cầu technical integration giữa chừng",
+      "mitigation": "Lock integration specs trong phase_1 baseline; mọi thay đổi phải qua Change Request process"
+    },
+    {
+      "risk": "Scope creep từ phía Product (muốn thêm robo-advisory, margin trading ngay trong v1)",
+      "mitigation": "Node INVEST_VERIFIER sẽ lọc qua MoSCoW; gate_3 confirm MVP scope trước khi vào phase_2"
+    },
+    {
+      "risk": "eKYC cho chứng khoán có yêu cầu khác eKYC payment hiện tại của MoMo",
+      "mitigation": "NODE_AS_IS_MAPPER sẽ document delta KYC requirements; flag ngay nếu cần hệ thống KYC riêng"
+    }
+  ],
+  "next_action": "PROCEED_TO_STEP_1_BACCM"
+}

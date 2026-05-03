@@ -1,0 +1,251 @@
+{
+  "_meta": {
+    "node_id": "NODE_BACCM_ANALYZER",
+    "step": 1,
+    "detected_at": "2026-04-24T09:30:00Z",
+    "detected_by": "Retroactive audit after EVIDENCE_GROUNDING_POLICY.md introduced (2026-04-24)",
+    "policy_reference": "knowledge_base/00_governance/EVIDENCE_GROUNDING_POLICY.md §5 (red-flag self-check)",
+    "status": "OPEN — requires revision before phase_1 baseline lock at gate_3",
+    "original_output": "workspace/context_memory/NODE_BACCM_ANALYZER.json"
+  },
+
+  "violations": [
+    {
+      "violation_id": "V-001",
+      "field_path": "baccm_analysis.context.external.market[0]",
+      "claim": "Thị trường CCQ Việt Nam tăng trưởng: NAV toàn thị trường đạt ~80,000 tỷ VND (2023), dự kiến 150,000 tỷ vào 2026",
+      "violation_type": "unsourced_number + unsourced_forecast",
+      "severity": "HIGH",
+      "suggested_fix": "Demote to INFERRED with LOW confidence AND promote to elicitation. Suggested source to verify: UBCKNN Annual Report 2023; FiinGroup Vietnam Funds Market report.",
+      "revised_claim": {
+        "claim": "Thị trường quỹ mở Việt Nam đang trong xu hướng phát triển nhưng quy mô NAV cụ thể chưa được xác thực trong KB hiện tại.",
+        "evidence": {
+          "tier": "T3",
+          "marker": "INFERRED",
+          "reasoning_chain": [
+            "Knowledge base 02_domains/fintech/ chưa có số liệu NAV thị trường [T1 gap]",
+            "Request không cung cấp số liệu [T2 gap]",
+            "Cần verify từ UBCKNN hoặc FiinGroup trước khi dùng trong business case"
+          ],
+          "confidence": "LOW",
+          "promoted_to_elicitation": true,
+          "elicitation_question": "Sponsor xác nhận số liệu NAV thị trường CCQ VN và forecast từ nguồn nào (UBCKNN / FiinGroup / AMC partner)?"
+        }
+      }
+    },
+
+    {
+      "violation_id": "V-002",
+      "field_path": "baccm_analysis.context.external.market[1]",
+      "claim": "Finhay (500K+ users), Tikop (VPBank), TCBS EasyInvest, MBS SmartWealth, VPS SmartOne",
+      "violation_type": "unsourced_competitor_claim",
+      "severity": "MEDIUM",
+      "suggested_fix": "Tên sản phẩm cạnh tranh có thể giữ lại (là fact common knowledge) nhưng CON SỐ '500K+ users' và tuyên bố ownership (Tikop thuộc VPBank) phải có citation hoặc loại bỏ.",
+      "revised_claim": {
+        "claim": "Có các nền tảng phân phối CCQ/đầu tư trên mobile đang hoạt động tại Việt Nam: Finhay, Tikop, TCBS EasyInvest, MBS SmartWealth, VPS SmartOne. Số liệu user base và cơ cấu sở hữu của từng đối thủ cần được verify.",
+        "evidence": {
+          "tier": "T3",
+          "marker": "INFERRED",
+          "reasoning_chain": [
+            "Tên sản phẩm là công khai, có thể verify qua App Store / website",
+            "Số liệu 500K+ users cho Finhay không có citation trong KB hiện tại",
+            "Cơ cấu sở hữu Tikop (VPBank) cần verify qua công bố chính thức"
+          ],
+          "confidence": "MEDIUM",
+          "promoted_to_elicitation": true,
+          "elicitation_question": "Sponsor cung cấp competitive intelligence report cho segment đầu tư retail mobile tại VN (từ MoMo internal strategy team hoặc McKinsey/BCG market scan)?"
+        }
+      }
+    },
+
+    {
+      "violation_id": "V-003",
+      "field_path": "baccm_analysis.context.external.market[4]",
+      "claim": "Chỉ khoảng 3–5% dân số Việt Nam tham gia đầu tư quỹ (so với 30–40% ở các nước phát triển)",
+      "violation_type": "unsourced_penetration_statistic + unsourced_comparison",
+      "severity": "HIGH",
+      "suggested_fix": "Demote to INFERRED với LOW confidence. Nếu giữ lại phải cite UBCKNN hoặc World Bank financial inclusion report.",
+      "revised_claim": {
+        "claim": "Tỷ lệ người Việt tham gia đầu tư CCQ thấp hơn đáng kể so với các thị trường phát triển — tiềm năng tăng trưởng lớn cho first-mover. Con số cụ thể chưa được xác thực.",
+        "evidence": {
+          "tier": "T3",
+          "marker": "INFERRED",
+          "reasoning_chain": [
+            "Penetration rate là chỉ số phổ biến trong market research nhưng KB không có nguồn cụ thể",
+            "Quan sát định tính (CCQ là sản phẩm mới nổi tại VN) hỗ trợ claim về 'thấp hơn'",
+            "Số cụ thể 3-5% vs 30-40% cần được xác thực trước khi đưa vào business case"
+          ],
+          "confidence": "LOW",
+          "promoted_to_elicitation": true,
+          "elicitation_question": "Sponsor cung cấp số liệu penetration đầu tư quỹ tại VN (UBCKNN) và benchmark thị trường so sánh (World Bank, ICI Factbook)?"
+        }
+      }
+    },
+
+    {
+      "violation_id": "V-004",
+      "field_path": "baccm_analysis.value.tangible[*].target",
+      "claim": "Targets: 500,000 investors / 5,000 tỷ VND AUM / ≥98% success / <5 min / 50 tỷ revenue trong 12 tháng",
+      "violation_type": "unsourced_targets (no methodology for derivation)",
+      "severity": "HIGH",
+      "suggested_fix": "Mọi target trong business case phải có methodology (top-down từ market size, hoặc bottom-up từ conversion funnel). Hiện tại cả 5 target đều là guess. Cần hoặc (a) sponsor provide targets, hoặc (b) derive từ MoMo user base data + industry conversion benchmarks.",
+      "revised_claim": {
+        "note": "Targets hiện tại KHÔNG được treat là committed — chỉ là placeholder để show cấu trúc KPI. Phải thay bằng targets do sponsor approve tại gate_3.",
+        "evidence": {
+          "tier": "T3",
+          "marker": "INFERRED",
+          "reasoning_chain": [
+            "500K investors và 5,000 tỷ AUM không có conversion funnel model backing",
+            "98% success rate và 5-minute onboarding không có benchmark citation",
+            "50 tỷ revenue dựa trên '0.5-1% phí phân phối' không có AMC partner agreement specific"
+          ],
+          "confidence": "LOW",
+          "promoted_to_elicitation": true,
+          "elicitation_question": "Sponsor & MoMo Investment Product Lead xác định targets MVP 12 tháng — cần thấy (1) MoMo MAU/DAU baseline, (2) giả định conversion rate, (3) fee schedule đã nego với AMC partner."
+        }
+      }
+    },
+
+    {
+      "violation_id": "V-005",
+      "field_path": "baccm_analysis.context.external.technology[0]",
+      "claim": "T+2/T+3 settlement cycle cho CCQ",
+      "violation_type": "unsourced_regulatory/market_convention",
+      "severity": "MEDIUM",
+      "suggested_fix": "Cite Thông tư 98/2020/TT-BTC hoặc quy chế giao dịch CCQ của UBCKNN. Nếu KB chưa có file này, mark INFERRED và elicit.",
+      "revised_claim": {
+        "claim": "Giao dịch CCQ có settlement cycle T+ (nhiều ngày, không phải real-time). Con số chính xác (T+2 vs T+3) phụ thuộc loại quỹ và quy định UBCKNN, cần verify.",
+        "evidence": {
+          "tier": "T3",
+          "marker": "INFERRED",
+          "reasoning_chain": [
+            "CCQ settlement không real-time là market convention tổng quát",
+            "Số T+2/T+3 cụ thể phụ thuộc regulation và AMC internal process",
+            "KB 03_compliance/ chưa có file specific về settlement cycle CCQ"
+          ],
+          "confidence": "MEDIUM",
+          "promoted_to_elicitation": true,
+          "elicitation_question": "AMC partner và MoMo compliance xác nhận settlement cycle chính thức cho từng loại CCQ (quỹ mở / ETF) theo Thông tư nào?"
+        }
+      }
+    },
+
+    {
+      "violation_id": "V-006",
+      "field_path": "baccm_analysis.solution.alternatives_to_explore[*]",
+      "claim": "3 alternatives: white-label, Distribution Agent, in-house license",
+      "violation_type": "unsourced_alternative_analysis",
+      "severity": "LOW",
+      "suggested_fix": "Các option phân phối là market-standard nhưng câu 'nhanh hơn', 'ít rủi ro hơn', 'chậm nhất' là comparative claims cần evidence. Để `NODE_SOLUTION_PROPOSER` (step_8) làm deep analysis với data.",
+      "revised_claim": {
+        "note": "Three alternatives listed là business model options hợp lệ. Comparative statements ('nhanh hơn', 'rủi ro cao nhất') được demote thành 'to_be_quantified' — deep analysis deferred to step_8 NODE_SOLUTION_PROPOSER với data đầy đủ.",
+        "evidence": {
+          "tier": "T3",
+          "marker": "INFERRED",
+          "reasoning_chain": [
+            "3 option là categories chuẩn trong fintech partnership analysis",
+            "Comparative speed/risk statements chưa có citation hoặc case study reference"
+          ],
+          "confidence": "MEDIUM",
+          "promoted_to_elicitation": false,
+          "defer_to_node": "NODE_SOLUTION_PROPOSER (step_8)"
+        }
+      }
+    },
+
+    {
+      "violation_id": "V-007",
+      "field_path": "baccm_analysis.stakeholder.preliminary_list[2].notes",
+      "claim": "Ví dụ AMC: VinaCapital, Dragon Capital, VFM, Mirae Asset",
+      "violation_type": "unsourced_entity_list",
+      "severity": "LOW",
+      "suggested_fix": "Các AMC này là công khai hoạt động tại VN — có thể giữ nhưng nên cite UBCKNN licensed fund manager list.",
+      "revised_claim": {
+        "claim": "Các AMC hoạt động tại VN (cần verify danh sách hiện hành từ UBCKNN licensed managers list).",
+        "evidence": {
+          "tier": "T3",
+          "marker": "INFERRED",
+          "reasoning_chain": [
+            "Tên các AMC lớn là public knowledge nhưng danh sách chính xác cần cite UBCKNN",
+            "License status có thể thay đổi theo thời gian"
+          ],
+          "confidence": "HIGH",
+          "promoted_to_elicitation": false,
+          "post_hoc_citation_needed": "UBCKNN danh sách công ty quản lý quỹ được cấp phép"
+        }
+      }
+    },
+
+    {
+      "violation_id": "V-008",
+      "field_path": "baccm_analysis.context.external.regulatory[*]",
+      "claim": "Luật Chứng khoán 2019 (Luật số 54/2019/QH14); Nghị định 155/2020/NĐ-CP; Thông tư 98/2020/TT-BTC; Thông tư 09/2023/TT-NHNN; Luật Phòng chống rửa tiền 2012 sửa đổi 2022",
+      "violation_type": "regulation_number_verification_needed",
+      "severity": "MEDIUM",
+      "suggested_fix": "Số hiệu văn bản pháp luật là specific facts cần được verify chính xác. Hiện các số hiệu CÓ THỂ đúng nhưng chưa có file `knowledge_base/03_compliance/vietnam/` xác thực từng luật. Treat as INFERRED until KB populates.",
+      "revised_claim": {
+        "claim": "Các văn bản pháp luật trên là relevant nhưng số hiệu cụ thể cần verify từ knowledge_base/03_compliance/vietnam/ (hiện chưa được populate đầy đủ).",
+        "evidence": {
+          "tier": "T3",
+          "marker": "INFERRED",
+          "reasoning_chain": [
+            "Tên luật/nghị định/thông tư là common knowledge trong fintech VN",
+            "Số hiệu cụ thể (54/2019/QH14, 155/2020/NĐ-CP, 98/2020/TT-BTC, 09/2023/TT-NHNN) chưa được cross-check với file KB",
+            "Risk: trích dẫn sai số hiệu có thể dẫn đến compliance gap"
+          ],
+          "confidence": "MEDIUM",
+          "promoted_to_elicitation": true,
+          "elicitation_question": "Compliance team xác thực số hiệu đầy đủ và điều khoản áp dụng cho phân phối CCQ qua ví điện tử. Đồng thời populate knowledge_base/03_compliance/vietnam/ với các file gốc."
+        }
+      }
+    },
+
+    {
+      "violation_id": "V-009",
+      "field_path": "baccm_analysis.context.internal.organizational[0]",
+      "claim": "MoMo đã có precedent với sản phẩm bảo hiểm (MoMo Bảo Hiểm)",
+      "violation_type": "unsourced_historical_claim",
+      "severity": "LOW",
+      "suggested_fix": "Feature này là công khai (có thể verify qua MoMo app). Có thể giữ nhưng đáng lẽ link tới case study nếu KB có.",
+      "revised_claim": {
+        "claim": "MoMo đã có precedent phân phối sản phẩm tài chính khác trên app (insurance / lending) — cần verify details từ MoMo internal case study.",
+        "evidence": {
+          "tier": "T3",
+          "marker": "INFERRED",
+          "reasoning_chain": [
+            "Tính năng MoMo Bảo Hiểm là public knowledge, verifiable qua app",
+            "Chi tiết scale, user adoption, compliance pattern không có trong KB"
+          ],
+          "confidence": "HIGH",
+          "promoted_to_elicitation": false,
+          "post_hoc_citation_needed": "MoMo internal case study cho insurance/lending product launch"
+        }
+      }
+    }
+  ],
+
+  "summary": {
+    "total_violations": 9,
+    "severity_breakdown": {
+      "HIGH": 3,
+      "MEDIUM": 4,
+      "LOW": 2
+    },
+    "types": {
+      "unsourced_number": 2,
+      "unsourced_forecast": 1,
+      "unsourced_competitor_claim": 1,
+      "unsourced_penetration_statistic": 1,
+      "unsourced_targets": 1,
+      "unsourced_regulatory_convention": 1,
+      "unsourced_alternative_analysis": 1,
+      "regulation_number_verification_needed": 1,
+      "unsourced_historical_claim": 1
+    },
+    "gate_1_status_after_audit": "REVISION_REQUIRED",
+    "original_gate_1_status": "PASS (pre-policy)",
+    "next_action": "Do NOT advance to step_2 until revised output is produced. All HIGH-severity violations must be demoted to INFERRED with LOW confidence and promoted to elicitation queue. MEDIUM violations should attempt T1/T2 citation first; if not available, demote to INFERRED with MEDIUM confidence."
+  },
+
+  "policy_compliance_note": "Per EVIDENCE_GROUNDING_POLICY.md §10 (Retrofitting Existing Outputs): baseline phase_1 is NOT yet locked (gate_3 not reached). Therefore this revision does NOT require a Change Request — can be applied directly as grounding_revision. Baseline lock is scheduled at gate_3 after step_3 elicitation."
+}

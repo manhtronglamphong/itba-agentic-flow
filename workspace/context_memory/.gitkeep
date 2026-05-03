@@ -1,0 +1,5 @@
+# context_memory/
+# Runtime store — each registry node writes its JSON output here.
+# Filename convention: {NODE_ID}.json
+# The next node in the flow reads these files as context.
+# This directory is populated at runtime; commit nothing but this .gitkeep.

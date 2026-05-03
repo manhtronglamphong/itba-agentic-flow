@@ -1,0 +1,8 @@
+# artifacts/
+# Final human-consumable deliverables:
+#   BRD.md            (from NODE_BRD_WRITER, Step 6)
+#   SRS.md            (from NODE_SRS_BUILDER, Step 6)
+#   *.feature         (from NODE_BDD_ACCEPTANCE_CRITERIA, Step 6)
+#   *.mermaid         (from NODE_BPMN_ARCHITECT, NODE_ERD_STATE_MODELER, Step 5)
+#   sprint_deck.pptx  (from NODE_HANDOFF_PRESENTER, Step 9)
+#   kpi_report.md     (from NODE_KPI_METRICS_TRACKER, Step 10)

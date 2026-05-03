@@ -1,0 +1,29 @@
+{
+  "filesystem": {
+    "allowed_paths": [
+      "/Users/nu/Desktop/Na - ITBA Agentic Flow/workspace",
+      "/Users/nu/Desktop/Na - ITBA Agentic Flow/registry",
+      "/Users/nu/Desktop/Na - ITBA Agentic Flow/schema",
+      "/Users/nu/Desktop/Na - ITBA Agentic Flow/knowledge_base"
+    ],
+    "read_only_paths": [
+      "/Users/nu/Desktop/Na - ITBA Agentic Flow/knowledge_base"
+    ],
+    "read_only": false
+  },
+  "github": {
+    "repo": "acme/itba-digital-twin",
+    "default_branch": "main",
+    "auth_env_var": "GITHUB_TOKEN"
+  },
+  "jira": {
+    "site_url": "https://acme.atlassian.net",
+    "project_key": "ITBA",
+    "auth_env_var": "JIRA_TOKEN"
+  },
+  "confluence": {
+    "site_url": "https://acme.atlassian.net/wiki",
+    "space_key": "ITBA",
+    "auth_env_var": "CONFLUENCE_TOKEN"
+  }
+}

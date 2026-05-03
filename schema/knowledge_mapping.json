@@ -1,0 +1,95 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "purpose": "Declarative mapping: node_id -> list of knowledge_base/ paths to inject as read-only context at invocation time.",
+    "resolution": "Paths are relative to project root. Directory entries are expanded to every file inside. Files whose basename starts with '_' or '.' are skipped.",
+    "consumer": "core/orchestrator.py -> _gather_context(node_id) merges these files alongside upstream workspace/context_memory/*.json.",
+    "last_updated": "2026-04-23"
+  },
+
+  "_global": {
+    "_comment": "Knowledge every node MUST have access to. EVIDENCE_GROUNDING_POLICY is MANDATORY — loaded first, read before any claim is emitted.",
+    "paths": [
+      "knowledge_base/00_governance/EVIDENCE_GROUNDING_POLICY.md",
+      "knowledge_base/01_babok/babok_glossary.json"
+    ]
+  },
+
+  "NODE_BA_APPROACH_PLANNER": [
+    "knowledge_base/01_babok/babok_techniques.md",
+    "knowledge_base/01_babok/coverage_report.md",
+    "knowledge_base/06_case_studies/"
+  ],
+
+  "NODE_BACCM_ANALYZER": [
+    "knowledge_base/01_babok/babok_techniques.md",
+    "knowledge_base/02_domains/"
+  ],
+  "NODE_ROOT_CAUSE_ANALYZER": [
+    "knowledge_base/01_babok/babok_techniques.md"
+  ],
+  "NODE_STAKEHOLDER_IDENTIFIER": [
+    "knowledge_base/01_babok/babok_techniques.md"
+  ],
+  "NODE_RACI_POWER_GRID_MAPPER": [
+    "knowledge_base/01_babok/babok_techniques.md"
+  ],
+  "NODE_ELICITATION_PLANNER": [
+    "knowledge_base/01_babok/babok_techniques.md"
+  ],
+  "NODE_ACTIVE_LISTENER": [],
+  "NODE_MOM_CONFIRMER": [],
+
+  "NODE_AS_IS_MAPPER": [
+    "knowledge_base/02_domains/",
+    "knowledge_base/06_case_studies/"
+  ],
+  "NODE_TO_BE_DESIGNER": [
+    "knowledge_base/02_domains/",
+    "knowledge_base/06_case_studies/"
+  ],
+  "NODE_GAP_ASSESSOR": [],
+  "NODE_BPMN_ARCHITECT": [
+    "knowledge_base/04_templates/bpmn/"
+  ],
+  "NODE_SEQUENCE_INTERACTION": [],
+  "NODE_ERD_STATE_MODELER": [
+    "knowledge_base/04_templates/erd/"
+  ],
+
+  "NODE_BRD_WRITER": [
+    "knowledge_base/04_templates/brd/",
+    "knowledge_base/03_compliance/"
+  ],
+  "NODE_SRS_BUILDER": [
+    "knowledge_base/04_templates/srs/",
+    "knowledge_base/03_compliance/",
+    "knowledge_base/05_integrations/"
+  ],
+  "NODE_BDD_ACCEPTANCE_CRITERIA": [
+    "knowledge_base/04_templates/bdd/"
+  ],
+  "NODE_REQUIREMENTS_TRACER": [
+    "knowledge_base/01_babok/babok_techniques.md"
+  ],
+  "NODE_INVEST_VERIFIER": [],
+  "NODE_VALUE_VALIDATOR": [],
+
+  "NODE_SOLUTION_PROPOSER": [
+    "knowledge_base/05_integrations/",
+    "knowledge_base/06_case_studies/"
+  ],
+  "NODE_IMPACT_RISK_ANALYZER": [
+    "knowledge_base/03_compliance/",
+    "knowledge_base/06_case_studies/"
+  ],
+  "NODE_HANDOFF_PRESENTER": [],
+  "NODE_CHANGE_REQUEST_MANAGER": [],
+  "NODE_KPI_METRICS_TRACKER": [
+    "knowledge_base/06_case_studies/"
+  ],
+  "NODE_SOLUTION_LIMITATION_ASSESSOR": [
+    "knowledge_base/06_case_studies/",
+    "knowledge_base/03_compliance/"
+  ]
+}
