@@ -1,0 +1,39 @@
+{
+  "name": "itba-agentic-flow",
+  "version": "2.0.0",
+  "description": "ITBA Agentic Flow — BACCM-First semantic redesign per BABOK v3. The orchestrator reasons like a Senior IT Business Analyst with BACCM as the primary thinking tool.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint 'src/**/*.ts' 'tests/**/*.ts'",
+    "format": "prettier --write 'src/**/*.ts' 'tests/**/*.ts'",
+    "clean": "rm -rf dist coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.39",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@vitest/coverage-v8": "1.2",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.0",
+    "typescript": "5.4",
+    "vitest": "1.2"
+  },
+  "keywords": [
+    "babok",
+    "baccm",
+    "business-analysis",
+    "agentic",
+    "iiba",
+    "iitba"
+  ],
+  "license": "UNLICENSED"
+}

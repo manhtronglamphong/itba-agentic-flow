@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+*.lock
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Test artifacts
+.vitest-cache/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Workspace runtime state (preserved between sessions but not committed)
+workspace/state.json
+workspace/context_memory/*.json
+workspace/feedback_loop/*.json
+workspace/artifacts/*
+!workspace/state.example.json
+
+# Python (legacy — to be deleted)
+__pycache__/
+*.pyc
+.python-version

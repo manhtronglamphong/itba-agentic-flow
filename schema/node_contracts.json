@@ -214,20 +214,117 @@
   },
 
   "NODE_ROOT_CAUSE_ANALYZER": {
+    "_doc": "RCA output per BABOK v3 §10.40. Supports two modes: root_cause (problem) and barrier_analysis (opportunity). All causes must be evidence-tagged (T1/T2/T3) per EVIDENCE_GROUNDING_POLICY.",
     "type": "object",
-    "required": ["root_cause_analysis", "next_action"],
+    "required": ["root_cause_analysis", "gate_readiness", "next_action", "confidence_level", "confidence_justification"],
     "properties": {
       "root_cause_analysis": {
         "type": "object",
-        "required": ["five_whys_chain", "root_cause_statement", "root_cause_category", "fishbone_categorization"],
+        "required": [
+          "analysis_mode",
+          "anchored_to_baccm_need",
+          "five_whys_chains",
+          "fishbone_categorization",
+          "root_cause_statements",
+          "downstream_handoff"
+        ],
         "properties": {
-          "five_whys_chain":        { "type": "array", "minItems": 5, "maxItems": 5 },
-          "root_cause_statement":   { "type": "string" },
-          "root_cause_category":    { "type": "string", "enum": ["People", "Process", "Technology", "Data", "Measurement"] },
-          "fishbone_categorization": { "type": "object" }
+          "analysis_mode": {
+            "type": "string",
+            "enum": ["root_cause", "barrier_analysis"]
+          },
+          "anchored_to_baccm_need": { "type": "string" },
+          "anchored_evidence":      { "type": "object" },
+          "analysis_constraints":   { "type": "array", "items": { "type": "string" } },
+          "five_whys_chains": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["chain_id", "starting_symptom", "levels", "stopping_reason", "chain_root_cause"],
+              "properties": {
+                "chain_id":         { "type": "string" },
+                "chain_label":      { "type": "string" },
+                "starting_symptom": { "type": "string" },
+                "levels": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["level", "question", "answer", "category", "evidence"],
+                    "properties": {
+                      "level":    { "type": "integer" },
+                      "question": { "type": "string" },
+                      "answer":   { "type": "string" },
+                      "category": { "type": "string", "enum": ["People & Organization", "Process & Governance", "Technology & Systems", "Data & Information", "Measurement & Visibility", "External & Environment"] },
+                      "evidence": { "type": "object", "required": ["tier"] }
+                    }
+                  }
+                },
+                "stopping_reason":   { "type": "string" },
+                "chain_root_cause":  { "type": "string" }
+              }
+            }
+          },
+          "fishbone_categorization": {
+            "type": "object",
+            "required": ["people_and_organization", "process_and_governance", "technology_and_systems", "data_and_information", "measurement_and_visibility", "external_and_environment"],
+            "properties": {
+              "people_and_organization":     { "type": "array" },
+              "process_and_governance":      { "type": "array" },
+              "technology_and_systems":      { "type": "array" },
+              "data_and_information":        { "type": "array" },
+              "measurement_and_visibility":  { "type": "array" },
+              "external_and_environment":    { "type": "array" }
+            }
+          },
+          "fault_tree_summary": { "type": ["string", "null"] },
+          "root_cause_statements": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["rc_id", "statement", "category", "validates_baccm_need", "evidence"],
+              "properties": {
+                "rc_id":               { "type": "string" },
+                "statement":           { "type": "string" },
+                "category":            { "type": "string" },
+                "derived_from_chain":  { "type": "string" },
+                "validates_baccm_need": {
+                  "type": "object",
+                  "required": ["validates", "explanation"],
+                  "properties": {
+                    "validates":    { "type": "boolean" },
+                    "explanation":  { "type": "string" }
+                  }
+                },
+                "evidence": { "type": "object", "required": ["tier", "confidence"] }
+              }
+            }
+          },
+          "barrier_analysis": {},
+          "downstream_handoff": {
+            "type": "object",
+            "required": ["for_stakeholder_identifier", "for_elicitation_planner", "for_gap_assessor", "for_solution_proposer"]
+          }
         }
       },
-      "confidence_level": { "type": "string", "enum": ["High", "Medium", "Low"] }
+      "gate_readiness": {
+        "type": "object",
+        "required": ["rc1_actionable_statement", "rc2_linked_to_baccm_need", "rc3_min_2_whys_chains", "rc4_fishbone_has_3plus_categories", "rc5_all_causes_evidence_tagged", "rc6_mode_correct_for_need_class", "rc7_no_fabricated_claims"],
+        "properties": {
+          "rc1_actionable_statement":          { "type": "boolean" },
+          "rc2_linked_to_baccm_need":          { "type": "boolean" },
+          "rc3_min_2_whys_chains":             { "type": "boolean" },
+          "rc4_fishbone_has_3plus_categories": { "type": "boolean" },
+          "rc5_all_causes_evidence_tagged":    { "type": "boolean" },
+          "rc6_mode_correct_for_need_class":   { "type": "boolean" },
+          "rc7_no_fabricated_claims":          { "type": "boolean" }
+        }
+      },
+      "next_action":             { "type": "string", "enum": ["PROCEED_TO_STEP_2", "REFINE_ROOT_CAUSE_ANALYSIS"] },
+      "confidence_level":        { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+      "confidence_justification": { "type": "string" }
     }
   },
 
