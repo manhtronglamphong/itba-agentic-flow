@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:bacoach.nl)",
+      "WebFetch(domain:www.iiba.org)",
+      "WebFetch(domain:businessanalyst.techcanvass.com)",
+      "WebFetch(domain:businessanalystmentor.com)",
+      "WebFetch(domain:www.modernanalyst.com)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 scripts/coverage_report.py)"
+    ]
+  }
+}
